@@ -3,7 +3,7 @@ The Bank Account Management System that is in process of development will facili
 
 ### General System Description
 
-Objective: This software update is designed to enhance the existing system by providing additional functionality to facilitate more effective data handling and customer engagement. This update adds a field to store the "Country" of each bank account in order to give the system better support for international customers. It will also leverage Azure Application Insights for monitoring, and be published into a User Acceptance Testing (UAT) platform to validate quality before the final release.
+Purpose: This software update is designed to enhance the existing system by providing additional functionality to facilitate more effective data handling and customer engagement. This update adds a field to store the "Country" of each bank account in order to give the system better support for international customers. It will also leverage Azure Application Insights for monitoring, and be published into a User Acceptance Testing (UAT) platform to validate quality before the final release.
 
 Features and Capabilities:
 
