@@ -1,6 +1,23 @@
 ## Introduction
-
+The Bank Account Management System is being developed to streamline account management processes for IE Bank Corp. This upgrade is crucial for enhancing user experience and meeting the growing needs of the bank’s clientele.
 ### General System Description
+Purpose:
+The primary goal of this software upgrade is to improve the current system by introducing new features that support better data management and customer interaction. Specifically, the upgrade focuses on adding a field to store the "Country" information of each bank account, which enhances the system’s ability to handle international customers. Additionally, the system will be integrated with Azure Application Insights for monitoring and deployed in a User Acceptance Testing (UAT) environment to ensure quality before the final release.
+
+Key Features and Capabilities:
+* A responsive homepage accessible from the root URL.
+* A feature allowing users to input and store the country information when creating new accounts.
+* Improved data validation and user interaction processes during account creation.
+* Integrated monitoring using Azure Application Insights to provide real-time feedback on performance.
+* Deployment in a UAT environment for testing and validation before production.
+
+Objectives:
+The main objective of this software project is to ensure the system can handle additional account information efficiently while improving overall system performance, monitoring, and reliability. The introduction of a UAT environment allows for rigorous testing before deployment, reducing the likelihood of issues in the production environment.
+
+Rationale for Software Type:
+Given the nature of the project and its focus on bank account management, the web application will be built with Flask and SQLAlchemy. These technologies offer flexibility, scalability, and ease of integration with cloud platforms like Azure, which is essential for the system’s operational needs and future scalability.
+
+
 
 <!-- TODO: Provide a Product Description.
 
