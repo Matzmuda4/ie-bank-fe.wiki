@@ -1,5 +1,5 @@
 ## Introduction
-The Bank Account Management System that is in process of development will facilitate all processes related to the management of accounts in the IE Bank Corp. To keep up with the increasing demands of the arena, this update is essential for improving customer-experience and allowing for more scalability.
+This Project is specifically a software upgrade for the pre-existing Bank Account Management System that is used by IE university, Madrid. It's purpose is to facilitate all processes related to the management of accounts in the IE Bank Corp. To keep up with the increasing demands of the arena, this upgrade is essential for improving customer-experience as the increasing complexity of customer needs requires more efficient account management and enhanced data handling capabilities.
 
 ### General System Description
 
