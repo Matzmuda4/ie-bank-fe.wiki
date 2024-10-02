@@ -1,21 +1,21 @@
 ## Introduction
-The Bank Account Management System is being developed to streamline account management processes for IE Bank Corp. This upgrade is crucial for enhancing user experience and meeting the growing needs of the bank’s clientele.
+The Bank Account Management System that is in process to be developed will facilitate all processes related to the management of accounts in IE Bank Corp. To keep up with the increasing demands of the arena, this update is essential for improving customer-experience.
+
 ### General System Description
-Purpose:
-The primary goal of this software upgrade is to improve the current system by introducing new features that support better data management and customer interaction. Specifically, the upgrade focuses on adding a field to store the "Country" information of each bank account, which enhances the system’s ability to handle international customers. Additionally, the system will be integrated with Azure Application Insights for monitoring and deployed in a User Acceptance Testing (UAT) environment to ensure quality before the final release.
 
-Key Features and Capabilities:
-* A responsive homepage accessible from the root URL.
-* A feature allowing users to input and store the country information when creating new accounts.
-* Improved data validation and user interaction processes during account creation.
-* Integrated monitoring using Azure Application Insights to provide real-time feedback on performance.
-* Deployment in a UAT environment for testing and validation before production.
+Objective: This software update is designed to enhance the existing system by providing additional functionality to facilitate more effective data handling and customer engagement. This update adds a field to store the "Country" of each bank account in order to give the system better support for international customers. It will also leverage Azure Application Insights for monitoring, and be published into a User Acceptance Testing (UAT) platform to validate quality before the final release.
 
-Objectives:
-The main objective of this software project is to ensure the system can handle additional account information efficiently while improving overall system performance, monitoring, and reliability. The introduction of a UAT environment allows for rigorous testing before deployment, reducing the likelihood of issues in the production environment.
+Features and Capabilities:
 
-Rationale for Software Type:
-Given the nature of the project and its focus on bank account management, the web application will be built with Flask and SQLAlchemy. These technologies offer flexibility, scalability, and ease of integration with cloud platforms like Azure, which is essential for the system’s operational needs and future scalability.
+* A home page that allows responsiveness within the root URL.
+* Field where new accounts enter the country information and store it
+* Enhancement of Data Validation & user interaction processes on account creation
+* Built-in monitoring via Azure Application Insights for real-time performance feedback.
+* Getting pushed to UAT for testing & Validation before moving it to Production.
+
+Objective: The prime objective of this software project is to make the system capable enough so that it can easily manage more account information and also other related things with overall enhancement in performance, monitoring and reliability. Here, with the addition of a UAT environment, furthermore, the whole application is being tested before rolling it out avoiding unexpected issues in the production.
+
+Justification for Software Type: This is going to be a web application and since we are dealing with holding types as bank account the project will make use of Flask and SQLAlchemy. Flexibility, Scalability & Cloud Integration : These technologies are offering flexibility and scalability that is seamlessly integrated with cloud platforms like Azure which are required for the operational needs of system and future scalability.
 
 
 
