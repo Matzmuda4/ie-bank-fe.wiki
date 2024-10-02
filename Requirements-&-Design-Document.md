@@ -13,7 +13,7 @@ Features and Capabilities:
 * Built-in monitoring via Azure Application Insights for real-time performance feedback.
 * Getting pushed to UAT for testing & Validation before moving it to Production.
 
-Objective: The prime objective of this software project is to make the system capable enough so that it can easily manage more account information and also other related things with overall enhancement in performance, monitoring and reliability. Here, with the addition of a UAT environment, furthermore, the whole application is being tested before rolling it out avoiding unexpected issues in the production.
+Objective: The prime objective of this software project is to make the system capable enough so that it can easily manage more account information and other related processes with overall enhancement in performance, monitoring and reliability. Here, with the addition of a UAT environment, furthermore, the whole application is being tested before rolling it out avoiding unexpected issues in the production.
 
 Justification for Software Type: This is going to be a web application and since we are dealing with holding types as bank account the project will make use of Flask and SQLAlchemy. Flexibility, Scalability & Cloud Integration : These technologies are offering flexibility and scalability that is seamlessly integrated with cloud platforms like Azure which are required for the operational needs of system and future scalability.
 
