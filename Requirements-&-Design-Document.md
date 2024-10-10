@@ -95,6 +95,7 @@ The development of the banking application is subject to various constraints tha
 
 * **Potential Risks**: Dependency on external cloud services and third-party libraries like Azure or Vue.js introduces potential risks related to availability, service outages, or changes in terms of service, which could impact the system’s uptime or require architectural adjustments.
 
+We need to fully understanding these constraints in order to ensure that the final product meets both functional and regulatory expectations
 <!-- TODO: Provide a list of constraints that are imposed on the design of the software.
 
 Constraints are conditions outside the control of the project that limit the design 
