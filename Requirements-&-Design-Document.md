@@ -30,6 +30,18 @@ For some software types, certain sections are not applicable
  -->
 
 ### System Context
+The banking application is designed to operate in both local and cloud environments. It will run on a client-server model, where the frontend is a Vue.js application, and the backend is a Flask API. The system requires a database (PostgreSQL in production, SQLite for development) to store user and account data. The frontend will communicate with the backend through RESTful APIs, managing user interactions like account creation, updates, and deletions.
+* Frontend: The frontend is built with Vue.js, offering a dynamic, single-page application (SPA) experience. It provides users with forms and views to interact with their bank accounts, including creating, viewing, and editing account details. The frontend communicates with the backend via RESTful APIs and is deployed as a standalone service. Vue Router is used for navigation between different components, including an account management section and a homepage. Vue’s responsiveness ensures compatibility with multiple devices, such as desktops and mobile.
+
+* Backend: The backend is a Flask application that handles business logic, data validation, and interaction with the database. Flask is used for routing, and SQLAlchemy ORM manages database interactions, supporting both SQLite for local development and PostgreSQL for production. The backend is responsible for managing all account-related operations, including adding new fields like country to account creation and ensuring data consistency. The backend also integrates CORS (Cross-Origin Resource Sharing) policies to allow communication between different origins (e.g., localhost:8080 for the frontend and localhost:5000 for the backend).
+
+* Database: The database stores user and account details. For local development, SQLite is used for simplicity, while PostgreSQL is preferred in production environments due to its scalability and security features. The database schema is managed using SQLAlchemy, and the backend API exposes CRUD operations (Create, Read, Update, Delete) to interact with account data.
+
+The system assumes a modest user base during initial deployment, typically targeting internal users, such as business analysts, for User Acceptance Testing (UAT). It is expected to handle regular API requests for bank account management and CRUD operations (Create, Read, Update, Delete).
+
+The application will depend on tools like GitHub for source control, Azure for deployment, and Azure Application Insights for monitoring performance and errors. The system will need Flask-CORS enabled for cross-origin resource sharing, given that the frontend and backend run on different domains during local development.
+
+The app must comply with industry-standard security protocols, ensuring safe data transmission, authentication, and data integrity, especially when deployed in cloud-based production environments.
 
 <!-- TODO: Describe the context where this software product will run. Does it require other software? Expected number of users? Any other context relevant for the document
  -->
