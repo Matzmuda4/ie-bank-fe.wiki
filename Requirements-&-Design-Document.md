@@ -49,19 +49,19 @@ The app must comply with industry-standard security protocols, ensuring safe dat
 ### Assumptions
 A numerous amount of Assumptions are being made for the foreseeable future and success of this project after this Software Upgrade:
 
-* Hardware and Software Availability: The software will run on modern web browsers and common server environments. The hardware infrastructure needed for both local development and production (such as servers for hosting and databases) will be readily available.
+* **Hardware and Software Availability**: The software will run on modern web browsers and common server environments. The hardware infrastructure needed for both local development and production (such as servers for hosting and databases) will be readily available.
 
-* Technology Stack Stability: The underlying technologies such as Vue.js, Flask, and SQLAlchemy are assumed to be stable and well-supported during the development and maintenance phases.
+* **Technology Stack Stability**: The underlying technologies such as Vue.js, Flask, and SQLAlchemy are assumed to be stable and well-supported during the development and maintenance phases.
 
-* Personnel Availability: Sufficient developers, testers, and DevOps personnel will be available to manage the application through development, testing, deployment, and maintenance phases.
+* **Personnel Availability**: Sufficient developers, testers, and DevOps personnel will be available to manage the application through development, testing, deployment, and maintenance phases.
 
-* External Services: The system will rely on cloud services like Azure for hosting, CI/CD pipelines, and monitoring. It is assumed that these services will have high availability and be integrated seamlessly.
+* **External Services**: The system will rely on cloud services like Azure for hosting, CI/CD pipelines, and monitoring. It is assumed that these services will have high availability and be integrated seamlessly.
 
-* Access to Testing Resources: During the User Acceptance Testing (UAT) phase, the necessary personnel (business analysts) will have access to the application for validating new features in a controlled environment.
+* **Access to Testing Resources**: During the User Acceptance Testing (UAT) phase, the necessary personnel (business analysts) will have access to the application for validating new features in a controlled environment.
 
-* Compliance: The application assumes compliance with industry regulations such as GDPR for user data management, especially in production environments, without needing significant redesigns.
+* **Compliance**: The application assumes compliance with industry regulations such as GDPR for user data management, especially in production environments, without needing significant redesigns.
 
-These assumptions are critical to the success of the software. Any changes to them may affect the design, timeline, or requirements of the project.
+These assumptions are absolutely critical to the success of the software. Any changes to them may affect the design, timeline, or requirements of the project.
 
 <!-- TODO: Provide a list of assumptions that are made in the design of the software.
 
