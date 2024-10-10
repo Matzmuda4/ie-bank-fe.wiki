@@ -79,6 +79,21 @@ Assumptions include:
  -->
 
 ### Constraints
+The development of the banking application is subject to various constraints that limit design flexibility and dictate certain decisions.
+
+* **Standards and Technologies**: The project is constrained to using specific technologies, including Vue.js for the frontend, Flask for the backend, and SQLAlchemy for ORM. These technologies must comply with modern web standards and ensure compatibility across different environments (local and cloud-based).
+
+* **Security Requirements**: Given that the system manages sensitive bank account data, strict security measures (e.g., HTTPS, encryption, access control) must be in place. The system must adhere to regulations like GDPR in production, ensuring compliance with privacy laws.
+
+* **Deployment and CI/CD**: The application must integrate with Azure for deployment and GitHub for source control and CI/CD pipelines. Azure Application Insights is mandatory for monitoring performance and error tracking in the production environment.
+
+* **Schedule**: The project must follow a strict development timeline, ensuring that the software is ready for User Acceptance Testing (UAT) before final deployment to production. Delays in testing or deployment could affect overall project delivery.
+
+* **Budgetary Constraints**: The use of cloud infrastructure (Azure services) may incur costs that need to be managed carefully. Any budget overruns could limit the available resources for continued development, testing, or deployment.
+
+* **Policy and Regulation Compliance**: The banking application must adhere to financial industry regulations, including secure data storage, handling of personal identifiable information (PII), and auditability for financial transactions.
+
+* **Potential Risks**: Dependency on external cloud services and third-party libraries like Azure or Vue.js introduces potential risks related to availability, service outages, or changes in terms of service, which could impact the system’s uptime or require architectural adjustments.
 
 <!-- TODO: Provide a list of constraints that are imposed on the design of the software.
 
