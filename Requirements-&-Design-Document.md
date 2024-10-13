@@ -220,6 +220,9 @@ Reference links:
 
 ## Design
 
+### FrontEnd
+### Backend
+
 ### Infrastructure Architecture design
 
 <!-- TODO: Draw a diagram that depicts the infrastructure architecture design of the system for each environment. Below, provide a description of all the necessary components, include a description of the configuration that will be enabled for each infrastructure component.
