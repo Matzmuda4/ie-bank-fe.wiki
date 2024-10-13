@@ -122,6 +122,26 @@ the software such as:
 - Describe the outputs required: such as report formats, plotting, etc. 
 - Requirements Traceability Matrix: A Requirements Traceability Matrix (RTM) helps track the requirements and features of the software throughout the software process.
 -->
+1. User Registration and Authentication: The system should support user registration with authentication via username and password.
+2. View Accounts: Users can view a list of all bank accounts with details such as name, balance, and status.
+3. Edit Account Information: Users can edit account details (name, currency) for existing accounts.
+4. Delete Account: Users can delete an account, which should remove it from the system.
+5. Account Status: Accounts should automatically have a status set to "Active" upon creation, and users can change this status if needed.
+6. Handle Balance Operations: The system should allow users to retrieve, deposit, and withdraw money from accounts.
+7. View Account by ID: Users can query for account details based on the unique account ID.
+8. Transaction Logging: The system must log all deposit, withdrawal, and account modification activities.
+9. Validation of Inputs: Validation checks must exist for input data such as valid currencies, positive balances, and non-empty account names.
+10. RESTful API: The backend must expose RESTful endpoints for managing accounts (CRUD operations).
+11. Database Integration: The system should connect to a PostgreSQL database to store account data.
+12. Handle Abnormal Situations: Error handling should return appropriate messages for invalid account operations.
+13. CORS Handling: The backend must handle CORS to allow API requests from the frontend.
+14. Session Management: The system should ensure secure session management for authenticated users.
+15. Security: Sensitive data, such as passwords, should be encrypted using appropriate algorithms.
+16. Frontend Interaction: The frontend must interact with the backend via API calls to manage accounts.
+17. Cross-Browser Compatibility: The web application should work across all major web browsers.
+18. Performance: The system should handle up to 1000 simultaneous users without degradation in performance.
+19. API Documentation: The system must provide documentation for all available API endpoints to guide developers.
+20. Account Creation: Users can create a bank account by providing name, country, and currency, and receive a unique account number.
 
 ### Non-functional requirements
 
