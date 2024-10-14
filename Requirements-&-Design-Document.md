@@ -50,7 +50,7 @@ The banking application is designed to operate in both local and cloud environme
 
 The system assumes a modest user base during initial deployment, typically targeting internal users, such as business analysts, for User Acceptance Testing (UAT). It is expected to handle regular API requests for bank account management and CRUD operations (Create, Read, Update, Delete).
 
-The application will depend on tools like GitHub for Version control, Source control and deploying, Azure to house deployments. The system will need Flask-CORS enabled for cross-origin resource sharing, given that the frontend and backend run on different domains for local, development and UAT.
+The application will depend on tools like GitHub for Version control, Source control and deploying with Azure to house deployments. The system will need Flask-CORS enabled for cross-origin resource sharing, given that the frontend and backend run on different domains for local, development and UAT.
 
 The app must comply with industry-standard security protocols, ensuring safe data transmission, authentication, and data integrity, especially when deployed in cloud-based production environments.
 
