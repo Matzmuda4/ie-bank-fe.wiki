@@ -315,8 +315,8 @@ Reference links:
 In our Project We will incur the following costs:
 | Resource                                   | Specification                                           | Estimated Monthly Cost (per environment)   | Notes                                                                      |
 |--------------------------------------------|---------------------------------------------------------|--------------------------------------------|----------------------------------------------------------------------------|
-| **Azure PostgreSQL Flexible Server**        | Burstable, Standard_B1ms | €30                                    | Can use Azure Reserved Instances for 1- or 3-year terms to reduce cost.    |
-| **Azure App Service Plan for Linux**        | Basic Service Plan, B1        | €13                                    | Use Azure Dev/Test pricing for non-production environments to reduce cost. |
+| **Azure PostgreSQL Flexible Server**        | Burstable, Standard_B1ms | €30                                    | Can use Azure Reserved Instances |
+| **Azure App Service Plan for Linux**        | Basic Service Plan, B1        | €13                                    | Use Azure Dev/Test pricing when in a dev or UAT Env |
 | **Azure Application Insights**              | first 5 GB of data/month are Completely free                        | €0(free)                                       | Assuming usage stays within the free tier.                                 |
 
 - **Resource Sizing**:  
