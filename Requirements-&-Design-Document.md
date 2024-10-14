@@ -178,7 +178,7 @@ Reference links:
 - Azure App Service: https://learn.microsoft.com/en-us/azure/reliability/reliability-app-service?tabs=cli#availability-zone-support
 - PostgreSQL: https://learn.microsoft.com/en-us/azure/reliability/reliability-postgresql-flexible-server
 -->
-
+#### Business Continuity
 <!-- TODO: describe 5 non functional requirements for business continuity, which is the ability of an organization to maintain essential functions during, as well as after, a disaster has occurred. Business continuity aims to minimize the impact of a disaster on the organization.
 
 Reference links:
@@ -255,7 +255,6 @@ The GitHub flow supports the following key processes:
 * **UAT** ensures that pull requests and merges to the main branch go through proper testing cycles.
 * **Manual triggers** are integrated into the workflow, allowing flexibility for deploying or testing at any stage without needing to commit or open a pull request.
 This strategy enforces continuous integration practices while maintaining the necessary checks to promote code stability and quality.
-#### Business Continuity
 
 ### FrontEnd
 
