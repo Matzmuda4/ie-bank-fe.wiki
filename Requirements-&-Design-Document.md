@@ -223,9 +223,9 @@ the software such as:
 
 
 ### Non-functional requirements
+### Non-functional requirements
 
 #### Security
-
 <!-- TODO: describe 5 non functional requirements for application system security controls applied for each environment;
 
 Reference links:
@@ -233,8 +233,14 @@ Reference links:
 - Azure Database for PostgreSQL: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-security
 -->
 
-#### Availability and reliability
+- **Web Security Features**: 
+- - Enable Web Application Firewall (WAF) and Azure AD authentication to guard against common web vulnerabilities.
+- **HTTPS Enforcement**: Enforce HTTPS and SSL certificates for all communication in the app, ensuring secure data transmission between the frontend and backend.
+- **Authentication**: Integrate Azure Active Directory (AAD) for user authentication and role-based access control in both the frontend and backend.
+- **Secure Environment Variables**: Sensitive data, such as database connection strings and API keys, will be stored securely in Azure Environment Variables.
+- **Database Security**: Implement firewall rules for Azure Database for PostgreSQL to allow access only from specified IP addresses.
 
+#### Availability and Reliability
 <!-- TODO: describe 5 non functional requirements for system availability, which is the time when the application must be available for use and times that are most acceptable for maintenance; and for system reliability, which is the probability that the system will operate without failure over a specified time period. Reliability aims to minimize system failures and downtime, while availability aims to maximize operational time.
 
 Reference links:
@@ -247,8 +253,13 @@ Reference links:
 
 -->
 
-#### Recoverability
+- **Auto-scaling**: Configure auto-scaling for Azure App Services to dynamically handle traffic spikes without manual intervention.
+- **Deployment Slots**: Utilize deployment slots in Azure App Service for blue-green deployments to reduce downtime during updates.
+- **High Availability**: Set up read replicas for Azure Database for PostgreSQL to ensure high availability and minimize downtime.
+- **Monitoring and Alerts**: Use Azure Application Insights for continuous monitoring of backend and frontend services, setting up alerts for service downtime or failure.
+- **Load Testing**: Conduct regular load tests to ensure the system can handle high traffic loads without failure.
 
+#### Recoverability
 <!-- TODO: describe 5 non functional requirements for system recoverability, which is the ability to restore the system to a specified operational level after a disaster or other failure. Recoverability aims to minimize the time and data lost during a system failure.
 
 Reference links:
@@ -256,12 +267,23 @@ Reference links:
 - Azure App Service: https://learn.microsoft.com/en-us/azure/reliability/reliability-app-service?tabs=cli#availability-zone-support
 - PostgreSQL: https://learn.microsoft.com/en-us/azure/reliability/reliability-postgresql-flexible-server
 -->
+- **Backup and Restore**: Enable point-in-time restore for Azure Database for PostgreSQL to recover data after any accidental deletion or corruption.
+- **Infrastructure as Code**: Use ARM templates or Terraform for automated provisioning and recovery of infrastructure in Azure.
+- **Automated Resource Provisioning**: All infrastructure resources should be deployable and recoverable through GitHub Actions.
+- **Quick Service Rebuild**: Azure App Services (frontend and backend) should be capable of quick rebuilds in case of system failure.
+- **Deployment Slots for Rollbacks**: Utilize deployment slots in Azure App Service to quickly rollback in case of deployment failure.
+
 #### Business Continuity
 <!-- TODO: describe 5 non functional requirements for business continuity, which is the ability of an organization to maintain essential functions during, as well as after, a disaster has occurred. Business continuity aims to minimize the impact of a disaster on the organization.
 
 Reference links:
 - Business Continuity Management Program: https://learn.microsoft.com/en-us/azure/reliability/business-continuity-management-program
 -->
+- **Recovery Time Objective (RTO)**: Define and implement recovery time objectives to restore critical functions within an acceptable time frame after system disruptions.
+- **Backup Policies**: Establish regular backups for the database and essential application data to ensure quick recovery in case of data loss.
+- **Redundant Infrastructure**: Ensure that key components of the system (e.g., database, app services) are backed by redundant infrastructure to handle potential failures.
+- **Disaster Recovery**: Set up disaster recovery plans for critical services, ensuring that essential functions continue during any failure or service outage.
+- **Automated Failover**: Implement automated failover strategies for Azure App Services and PostgreSQL to minimize downtime in case of hardware failures.
 
 #### Cost management
 
