@@ -4,7 +4,7 @@ This Project is specifically a software upgrade for the pre-existing Bank Accoun
 
 ### General System Description
 
-Purpose: This software update is designed to enhance the existing system by providing additional functionality to facilitate more effective data handling and customer engagement. This update adds a field to store the "Country" of each bank account in order to give the system better support for international customers. It will also leverage Azure Application Insights for monitoring, and be published into a User Acceptance Testing (UAT) platform to validate quality before the final release.
+Purpose: This software update is designed to enhance the existing system by providing additional functionality to facilitate more effective data handling and customer engagement. This update adds a field to store the "Country" of each bank account in order to give the system better support for international customers. It will leverage Azure Application and githhub Workflows for monitoring and testing. It will be published into a User Acceptance Testing (UAT) platform to validate quality before the final release.
 
 Features and Capabilities:
 
