@@ -1,6 +1,14 @@
 ## Introduction
 This Project is specifically a software upgrade for the pre-existing Bank Account Management System that is used by IE university, Madrid. It's purpose is to facilitate all processes related to the management of accounts in the IE Bank Corp. To keep up with the increasing demands of the arena, this upgrade is essential for improving customer-experience as the increasing complexity of customer needs requires more efficient account management and enhanced data handling capabilities.
 
+The system upgrade is necessary because the current version lacks key functionalities and best practices. Specifically, it:
+
+* Does not support capturing the customer's country information.
+* Contains an insufficient number of tests, failing to cover all HTTP methods.
+* Lacks proper Branch protection measures, such as version control or security features.
+* Does not include automated deployment processes.
+* Is unable to deploy to multiple testing environments before production, limiting the ability to thoroughly test new features before release.
+
 
 ### General System Description
 
