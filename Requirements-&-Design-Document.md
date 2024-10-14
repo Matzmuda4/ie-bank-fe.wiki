@@ -234,11 +234,15 @@ Reference links:
 -->
 
 - **Web Security Features**: 
-- - Enable Web Application Firewall (WAF) and Azure AD authentication to guard against common web vulnerabilities.
-- **HTTPS Enforcement**: Enforce HTTPS and SSL certificates for all communication in the app, ensuring secure data transmission between the frontend and backend.
-- **Authentication**: Integrate Azure Active Directory (AAD) for user authentication and role-based access control in both the frontend and backend.
-- **Secure Environment Variables**: Sensitive data, such as database connection strings and API keys, will be stored securely in Azure Environment Variables.
-- **Database Security**: Implement firewall rules for Azure Database for PostgreSQL to allow access only from specified IP addresses.
+  - Enable Web Application Firewall (WAF) and Azure AD authentication to guard against common web vulnerabilities.
+- **HTTPS Enforcement**: 
+  - Enforce HTTPS and SSL certificates for all communication in the app, ensuring secure data transmission between the frontend and backend.
+- **Authentication**: 
+  - Integrate Azure Active Directory (AAD) for user authentication and role-based access control in both the frontend and backend.
+- **Secure Environment Variables**: 
+  - Sensitive data, such as database connection strings and API keys, will be stored securely in Azure Environment Variables.
+- **Database Security**: 
+  - Implement firewall rules for Azure Database for PostgreSQL to allow access only from specified IP addresses.
 
 #### Availability and Reliability
 <!-- TODO: describe 5 non functional requirements for system availability, which is the time when the application must be available for use and times that are most acceptable for maintenance; and for system reliability, which is the probability that the system will operate without failure over a specified time period. Reliability aims to minimize system failures and downtime, while availability aims to maximize operational time.
@@ -253,11 +257,16 @@ Reference links:
 
 -->
 
-- **Auto-scaling**: Configure auto-scaling for Azure App Services to dynamically handle traffic spikes without manual intervention.
-- **Deployment Slots**: Utilize deployment slots in Azure App Service for blue-green deployments to reduce downtime during updates.
-- **High Availability**: Set up read replicas for Azure Database for PostgreSQL to ensure high availability and minimize downtime.
-- **Monitoring and Alerts**: Use Azure Application Insights for continuous monitoring of backend and frontend services, setting up alerts for service downtime or failure.
-- **Load Testing**: Conduct regular load tests to ensure the system can handle high traffic loads without failure.
+- **Auto-scaling**: 
+  - Configure auto-scaling for Azure App Services to dynamically handle traffic spikes without manual intervention.
+- **Deployment Slots**: 
+  - Utilize deployment slots in Azure App Service for blue-green deployments to reduce downtime during updates.
+- **High Availability**: 
+  - Set up read replicas for Azure Database for PostgreSQL to ensure high availability and minimize downtime.
+- **Monitoring and Alerts**: 
+  - Use Azure Application Insights for continuous monitoring of backend and frontend services, setting up alerts for service downtime or failure.
+- **Load Testing**: 
+  - Conduct regular load tests to ensure the system can handle high traffic loads without failure.
 
 #### Recoverability
 <!-- TODO: describe 5 non functional requirements for system recoverability, which is the ability to restore the system to a specified operational level after a disaster or other failure. Recoverability aims to minimize the time and data lost during a system failure.
@@ -267,11 +276,16 @@ Reference links:
 - Azure App Service: https://learn.microsoft.com/en-us/azure/reliability/reliability-app-service?tabs=cli#availability-zone-support
 - PostgreSQL: https://learn.microsoft.com/en-us/azure/reliability/reliability-postgresql-flexible-server
 -->
-- **Backup and Restore**: Enable point-in-time restore for Azure Database for PostgreSQL to recover data after any accidental deletion or corruption.
-- **Infrastructure as Code**: Use ARM templates or Terraform for automated provisioning and recovery of infrastructure in Azure.
-- **Automated Resource Provisioning**: All infrastructure resources should be deployable and recoverable through GitHub Actions.
-- **Quick Service Rebuild**: Azure App Services (frontend and backend) should be capable of quick rebuilds in case of system failure.
-- **Deployment Slots for Rollbacks**: Utilize deployment slots in Azure App Service to quickly rollback in case of deployment failure.
+- **Backup and Restore**: 
+  - Enable point-in-time restore for Azure Database for PostgreSQL to recover data after any accidental deletion or corruption.
+- **Infrastructure as Code**: 
+  - Use ARM templates or Terraform for automated provisioning and recovery of infrastructure in Azure.
+- **Automated Resource Provisioning**: 
+  - All infrastructure resources should be deployable and recoverable through GitHub Actions.
+- **Quick Service Rebuild**: 
+  - Azure App Services (frontend and backend) should be capable of quick rebuilds in case of system failure.
+- **Deployment Slots for Rollbacks**: 
+  - Utilize deployment slots in Azure App Service to quickly rollback in case of deployment failure.
 
 #### Business Continuity
 <!-- TODO: describe 5 non functional requirements for business continuity, which is the ability of an organization to maintain essential functions during, as well as after, a disaster has occurred. Business continuity aims to minimize the impact of a disaster on the organization.
