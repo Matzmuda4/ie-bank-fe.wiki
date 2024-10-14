@@ -167,59 +167,59 @@ the software such as:
      - b) Currency
      - c) Country (newly added field).
 
-3. **Retrieve All Accounts**
-   - The frontend should allow users to retrieve a list of all accounts. The list should display account information such as account number, status, and country.
+3. **Single Account Details**
+   - Users should be able to view specific account details by fetching the account using its unique ID.
 
-4. **Retrieve Account by ID**
-   - Users should be able to fetch the details of a specific account by using its unique account ID.
+4. **Supported Currency Display**
+   - The application should display the supported currencies for each account.
 
-5. **Check Currency Support**
-   - Users should be able to see which currencies are supported for each account (e.g., Euro, USD).
+5. **Balance Inquiry Feature**
+   - Users should be able to check the current balance of any account.
 
-6. **Account Balance Inquiry**
-   - Users can inquire about the current balance of an account from the frontend.
+6. **Account Status View**
+   - The system must show the status (active/inactive) of each account.
 
-7. **Check Account Status**
-   - The system should show whether the account is currently active or inactive.
+7. **Update Account Information**
+   - Users can change the name of an existing account through the frontend.
 
-8. **Change Account Name**
-   - Users should have the ability to update the name of any existing account.
+8. **Account Deletion**
+   - The system should allow users to delete an account using its unique ID.
 
-9. **Delete Account**
-   - Users should be able to delete an account by its unique ID.
+9. **Immediate Account Visibility on Frontend**
+   - When a new account is created or edited, the updates should be instantly reflected on the webpage.
 
-10. **Frontend Outputs**
-    - Newly created accounts should be immediately visible on the webpage, and any updates to accounts should reflect in real-time.
+10. **JSON API Response**
+    - Backend responses to GET requests should return a list of accounts in JSON format.
 
-11. **Backend Outputs**
-    - When the backend receives a GET request, it should return a JSON response containing all account details.
+11. **Database Account Storage**
+    - The database must securely store account details and make them retrievable upon request.
 
-12. **Database Outputs**
-    - The database should store all account details and allow for retrieval of those details through the API.
+12. **Backend Unit Tests**
+    - Backend components must be independently tested using `pytest` to ensure functionality.
 
-13. **Unit Testing on Backend**
-    - Backend functionality should be independently tested using `pytest` to ensure all components function as expected.
+13. **API Route Functional Testing**
+    - All API routes should undergo functional testing to validate proper behavior.
 
-14. **Functional Testing on Backend**
-    - The API routes should be tested end-to-end to validate their correct behavior using `pytest`.
+14. **Pre-deployment Backend Testing**
+    - The backend must pass automated tests before being deployed to any environment.
 
-15. **Automated Backend Testing Before Deployment**
-    - Every time the backend is built, it should run automated tests. Deployment should not proceed if the tests fail.
+15. **Frontend Build Validation**
+    - The frontend should be automatically built and tested for errors before deployment.
 
-16. **Automated Frontend Build and Testing Before Deployment**
-    - The frontend should be automatically built and tested before deployment, ensuring that no errors occur during the build process.
+16. **Azure Resource Automation**
+    - Infrastructure should be automatically provisioned in Azure using the provided Infrastructure as Code files.
 
-17. **Automated Resource Provisioning in Azure**
-    - Infrastructure resources for the project should be provisioned automatically using Infrastructure as Code (IaC) files in the repository.
+17. **Development Environment Auto Deployment**
+    - Code committed to any branch should trigger automatic deployment to the development environment.
 
-18. **Automatic Deployment to Development Environment**
-    - Code committed to any branch should trigger an automatic deployment to the development environment.
+18. **UAT Environment Deployment**
+    - A pull request to the main branch should trigger deployment to the UAT environment.
 
-19. **Automatic Deployment to UAT Environment**
-    - Code merged into the main branch via a pull request should trigger an automatic deployment to the UAT environment.
+19. **Main Branch Protection**
+    - The main branch should be protected, requiring pull requests for any changes.
 
-20. **Branch Protection**
-    - A branch protection rule should be in place for the main branch, requiring all changes to be merged via a pull request.
+20. **Real-time Data Handling**
+    - All frontend and backend systems should handle data updates in real-time to provide a seamless experience for the user.
 
 
 ### Non-functional requirements
