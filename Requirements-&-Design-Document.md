@@ -98,21 +98,36 @@ Assumptions include:
 ### Constraints
 The development of the banking application is subject to various constraints that limit design flexibility and dictate certain decisions.
 
-* **Standards and Technologies**: The project is constrained to using specific technologies, including Vue.js for the frontend, Flask for the backend, and SQLAlchemy for ORM. These technologies must comply with modern web standards and ensure compatibility across different environments (local and cloud-based).
+- **Standards and Technologies**: The project is constrained to using specific technologies, including Vue.js for the frontend, Flask for the backend, and SQLAlchemy for ORM. These technologies must comply with modern web standards and ensure compatibility across different environments (local and cloud-based).
 
-* **Security Requirements**: Given that the system manages sensitive bank account data, strict security measures (e.g., HTTPS, encryption, access control) must be in place. The system must adhere to regulations like GDPR in production, ensuring compliance with privacy laws.
+- **Security Requirements**: As the system manages sensitive banking data, strict security protocols like HTTPS, encryption, and access control must be in place. Compliance with data privacy regulations, such as GDPR, is mandatory, especially in the production environment.
 
-* **Deployment and CI/CD**: The application must integrate with Azure for deployment and GitHub for source control and CI/CD pipelines. Azure Application Insights is mandatory for monitoring performance and error tracking in the production environment.
+- **Deployment and CI/CD**: The application must integrate with Azure for deployment and GitHub for source control and CI/CD. Azure Application Insights is required for monitoring performance and error tracking in the production environment.
 
-* **Schedule**: The project must follow a strict development timeline, ensuring that the software is ready for User Acceptance Testing (UAT) before final deployment to production. Delays in testing or deployment could affect overall project delivery.
+- **Schedule**: The development and testing timelines are strict, and the software must be ready for User Acceptance Testing (UAT) before the final deployment to production. Delays could impact overall delivery.
 
-* **Budgetary Constraints**: The use of cloud infrastructure (Azure services) may incur costs that need to be managed carefully. Any budget overruns could limit the available resources for continued development, testing, or deployment.
+- **Budgetary Constraints**: Using cloud infrastructure (Azure services) incurs costs, and the budget must be managed carefully. Any cost overruns could affect resource availability for development, testing, or deployment.
 
-* **Policy and Regulation Compliance**: The banking application must adhere to financial industry regulations, including secure data storage, handling of personal identifiable information (PII), and auditability for financial transactions.
+- **Policy and Regulation Compliance**: The application must adhere to financial industry regulations, including secure data storage, handling of personally identifiable information (PII), and auditability for financial transactions.
 
-* **Potential Risks**: Dependency on external cloud services and third-party libraries like Azure or Vue.js introduces potential risks related to availability, service outages, or changes in terms of service, which could impact the system’s uptime or require architectural adjustments.
+- **Potential Risks**: Dependency on external services such as Azure and third-party libraries like Vue.js introduces risks of outages or changes in service terms that could impact system uptime or require architectural adjustments.
 
-We need to fully understanding these constraints in order to ensure that the final product meets both functional and regulatory expectations
+- **Project Technologies**: The front-end of the application uses Vue.js, while the back-end is developed with Flask. The test environment uses SQLite as the database, but PostgreSQL is the chosen database for production.
+
+- **Version Control**: Git is required for version control, and GitHub is used for code storage. GitHub Actions are employed to deploy the project across the development and UAT environments.
+
+- **Hardware Resources**: The hardware allocated for the development and UAT environments includes:
+  - Azure PostgreSQL Flexible Server: Burstable, Standard_B1ms (1 vCore, 2 GiB memory, 640 max IOPS)
+  - Azure App Service Plan for Linux: Basic Service Plan, B1 (1 vCore, 1.75 GiB memory)
+
+- **Cost Sensitivity**: The project must be budget-friendly, minimizing costs to the bank. The budget may influence the amount of infrastructure resources available.
+
+- **Completion Date**: The project must be completed by October 14, 2024.
+
+- **Regulatory Compliance**: The system must comply with banking industry standards and regulations, including GDPR for data privacy.
+
+These constraints define the parameters within which the project will be developed, ensuring it adheres to budget, security, and compliance requirements.
+
 <!-- TODO: Provide a list of constraints that are imposed on the design of the software.
 
 Constraints are conditions outside the control of the project that limit the design 
