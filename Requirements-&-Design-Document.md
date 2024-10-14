@@ -223,7 +223,6 @@ the software such as:
 
 
 ### Non-functional requirements
-### Non-functional requirements
 
 #### Security
 <!-- TODO: describe 5 non functional requirements for application system security controls applied for each environment;
@@ -293,11 +292,16 @@ Reference links:
 Reference links:
 - Business Continuity Management Program: https://learn.microsoft.com/en-us/azure/reliability/business-continuity-management-program
 -->
-- **Recovery Time Objective (RTO)**: Define and implement recovery time objectives to restore critical functions within an acceptable time frame after system disruptions.
-- **Backup Policies**: Establish regular backups for the database and essential application data to ensure quick recovery in case of data loss.
-- **Redundant Infrastructure**: Ensure that key components of the system (e.g., database, app services) are backed by redundant infrastructure to handle potential failures.
-- **Disaster Recovery**: Set up disaster recovery plans for critical services, ensuring that essential functions continue during any failure or service outage.
-- **Automated Failover**: Implement automated failover strategies for Azure App Services and PostgreSQL to minimize downtime in case of hardware failures.
+- **Recovery Time Objective (RTO)**: 
+  - Define and implement recovery time objectives to restore critical functions within an acceptable time frame after system disruptions.
+- **Backup Policies**: 
+  - Establish regular backups for the database and essential application data to ensure quick recovery in case of data loss.
+- **Redundant Infrastructure**: 
+  - Ensure that key components of the system (e.g., database, app services) are backed by redundant infrastructure to handle potential failures.
+- **Disaster Recovery**: 
+  - Set up disaster recovery plans for critical services, ensuring that essential functions continue during any failure or service outage.
+- **Automated Failover**: 
+  - Implement automated failover strategies for Azure App Services and PostgreSQL to minimize downtime in case of hardware failures.
 
 #### Cost management
 
