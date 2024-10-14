@@ -312,6 +312,28 @@ Reference links:
 - Azure App Service: https://azure.microsoft.com/en-us/pricing/details/app-service/linux
 - PostgreSQL: https://azure.microsoft.com/en-us/pricing/details/postgresql/flexible-server/
 -->
+In our Project We will incur the following costs:
+| Resource                                   | Specification                                           | Estimated Monthly Cost (per environment)   | Notes                                                                      |
+|--------------------------------------------|---------------------------------------------------------|--------------------------------------------|----------------------------------------------------------------------------|
+| **Azure PostgreSQL Flexible Server**        | Burstable, Standard_B1ms (1 vCore, 2 GiB memory, 640 max iops) | €25-30                                    | Can use Azure Reserved Instances for 1- or 3-year terms to reduce cost.    |
+| **Azure App Service Plan for Linux**        | Basic Service Plan, B1 (1 vCore, 1.75 GiB memory)        | €13-15                                    | Use Azure Dev/Test pricing for non-production environments to reduce cost. |
+| **Azure Application Insights**              | Free for first 5 GB of data/month                        | €0                                        | Assuming usage stays within the free tier.                                 |
+
+- **Resource Sizing**:  
+  - Ensure Azure App Services and PostgreSQL are appropriately sized (e.g., B1 service plan) to meet the project’s performance needs while controlling costs.
+
+- **Auto-scaling Configuration**:  
+  - Configure auto-scaling to avoid unnecessary resource usage and costs during low-traffic periods by automatically adjusting capacity.
+
+- **Cost Monitoring**:  
+  - Utilize Azure Cost Management tools to regularly monitor cloud spend and set up alerts when exceeding predefined budget thresholds.
+
+- **Optimized Storage**:  
+  - Use Azure PostgreSQL’s flexible server with storage size appropriate for the data volume to avoid over-provisioning and reduce costs.
+
+- **Review and Optimize Resources**:  
+  - Regularly review Azure Advisor recommendations for optimizing the use of resources to cut costs, such as removing idle instances.
+
 
 #### System maintenance and support
 
