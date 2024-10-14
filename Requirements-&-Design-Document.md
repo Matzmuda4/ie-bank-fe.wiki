@@ -179,6 +179,21 @@ Reference links:
 - PostgreSQL: https://learn.microsoft.com/en-us/azure/reliability/reliability-postgresql-flexible-server
 -->
 #### Git Feature Workflow Strategy
+
+
+
+The GitHub workflow follows a **feature-branch development strategy** tailored for continuous integration and deployment across multiple environments. 
+
+In this strategy, the Development environment is configured to trigger deployments on any branch commit or through manual initiation. This ensures rapid iteration and continuous testing of feature branches.
+
+For the UAT (User Acceptance Testing) environment, deployment is triggered either by opening a pull request to the main branch or through manual initiation as well. This approach ensures that changes undergo proper review and testing before merging into production, promoting a stable and well-tested workflow.
+
+The GitHub flow supports the following key processes:
+
+* **Development** happens on feature branches, where commits can trigger deployments for early-stage testing.
+* **UAT** ensures that pull requests and merges to the main branch go through proper testing cycles.
+* **Manual triggers** are integrated into the workflow, allowing flexibility for deploying or testing at any stage without needing to commit or open a pull request.
+This strategy enforces continuous integration practices while maintaining the necessary checks to promote code stability and quality.
 #### Business Continuity
 
 <!-- TODO: describe 5 non functional requirements for business continuity, which is the ability of an organization to maintain essential functions during, as well as after, a disaster has occurred. Business continuity aims to minimize the impact of a disaster on the organization.
