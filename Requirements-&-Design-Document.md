@@ -1,3 +1,5 @@
+
+***
 ## Introduction
 The Project My team and I are describing in this Requirements and Design Document is essentially a very much needed software upgrade for the pre-existing Bank Account Management System that is used by IE university, Madrid. The Upgrade's main purpose is to Better facilitate processes related to the management of accounts in the IE Bank Corp. In order to keep up with the increasing demands of the arena, this upgrade is essential because it will improve customer-experience, which will allow better functionality with the increasing complexity of customer needs requires more efficient account management and enhanced data handling capabilities.
 
@@ -144,6 +146,8 @@ the software such as:
  -->
 
 ## Software Requirements
+***
+
 ### Functional requirements
 
 <!-- TODO: describe 20 functional requirements. These requirements should describe high-level business functions performed by the system. Each requirement should be uniquely numbered and identified for traceability.  
@@ -154,26 +158,69 @@ the software such as:
 - Describe the outputs required: such as report formats, plotting, etc. 
 - Requirements Traceability Matrix: A Requirements Traceability Matrix (RTM) helps track the requirements and features of the software throughout the software process.
 -->
-1. User Registration and Authentication: The system should support user registration with authentication via username and password.
-2. View Accounts: Users can view a list of all bank accounts with details such as name, balance, and status.
-3. Edit Account Information: Users can edit account details (name, currency) for existing accounts.
-4. Delete Account: Users can delete an account, which should remove it from the system.
-5. Account Status: Accounts should automatically have a status set to "Active" upon creation, and users can change this status if needed.
-6. Handle Balance Operations: The system should allow users to retrieve, deposit, and withdraw money from accounts.
-7. View Account by ID: Users can query for account details based on the unique account ID.
-8. Transaction Logging: The system must log all deposit, withdrawal, and account modification activities.
-9. Validation of Inputs: Validation checks must exist for input data such as valid currencies, positive balances, and non-empty account names.
-10. RESTful API: The backend must expose RESTful endpoints for managing accounts (CRUD operations).
-11. Database Integration: The system should connect to a PostgreSQL database to store account data.
-12. Handle Abnormal Situations: Error handling should return appropriate messages for invalid account operations.
-13. CORS Handling: The backend must handle CORS to allow API requests from the frontend.
-14. Session Management: The system should ensure secure session management for authenticated users.
-15. Security: Sensitive data, such as passwords, should be encrypted using appropriate algorithms.
-16. Frontend Interaction: The frontend must interact with the backend via API calls to manage accounts.
-17. Cross-Browser Compatibility: The web application should work across all major web browsers.
-18. Performance: The system should handle up to 1000 simultaneous users without degradation in performance.
-19. API Documentation: The system must provide documentation for all available API endpoints to guide developers.
-20. Account Creation: Users can create a bank account by providing name, country, and currency, and receive a unique account number.
+1. **Home Page**
+   - The home page should provide links to the other key sections of the application, including account creation and account management.
+
+2. **Create Account**
+   - Users can initiate the account creation process by clicking a "Create Account" button. Required details include:
+     - a) Name
+     - b) Currency
+     - c) Country (newly added field).
+
+3. **Retrieve All Accounts**
+   - The frontend should allow users to retrieve a list of all accounts. The list should display account information such as account number, status, and country.
+
+4. **Retrieve Account by ID**
+   - Users should be able to fetch the details of a specific account by using its unique account ID.
+
+5. **Check Currency Support**
+   - Users should be able to see which currencies are supported for each account (e.g., Euro, USD).
+
+6. **Account Balance Inquiry**
+   - Users can inquire about the current balance of an account from the frontend.
+
+7. **Check Account Status**
+   - The system should show whether the account is currently active or inactive.
+
+8. **Change Account Name**
+   - Users should have the ability to update the name of any existing account.
+
+9. **Delete Account**
+   - Users should be able to delete an account by its unique ID.
+
+10. **Frontend Outputs**
+    - Newly created accounts should be immediately visible on the webpage, and any updates to accounts should reflect in real-time.
+
+11. **Backend Outputs**
+    - When the backend receives a GET request, it should return a JSON response containing all account details.
+
+12. **Database Outputs**
+    - The database should store all account details and allow for retrieval of those details through the API.
+
+13. **Unit Testing on Backend**
+    - Backend functionality should be independently tested using `pytest` to ensure all components function as expected.
+
+14. **Functional Testing on Backend**
+    - The API routes should be tested end-to-end to validate their correct behavior using `pytest`.
+
+15. **Automated Backend Testing Before Deployment**
+    - Every time the backend is built, it should run automated tests. Deployment should not proceed if the tests fail.
+
+16. **Automated Frontend Build and Testing Before Deployment**
+    - The frontend should be automatically built and tested before deployment, ensuring that no errors occur during the build process.
+
+17. **Automated Resource Provisioning in Azure**
+    - Infrastructure resources for the project should be provisioned automatically using Infrastructure as Code (IaC) files in the repository.
+
+18. **Automatic Deployment to Development Environment**
+    - Code committed to any branch should trigger an automatic deployment to the development environment.
+
+19. **Automatic Deployment to UAT Environment**
+    - Code merged into the main branch via a pull request should trigger an automatic deployment to the UAT environment.
+
+20. **Branch Protection**
+    - A branch protection rule should be in place for the main branch, requiring all changes to be merged via a pull request.
+
 
 ### Non-functional requirements
 
