@@ -11,8 +11,9 @@ Features and Capabilities:
 * A home page that allows responsiveness within the root URL.
 * Field where new accounts enter the country information and store it
 * Enhancement of Data Validation & user interaction processes on account creation
-* Built-in monitoring via Azure Application Insights for real-time performance feedback.
-* Getting pushed to UAT for testing & Validation before moving it to Production.
+* Adding a couple more functional tests to the backend with pytest, and adjusting the existing unit tests to adhere to the new country field.
+* Adding branch protection to all the repositories to prevent direct pushes to the main branch.
+* Deploying Backend, Frontend and Infra to multiple development and user-acceptance testing environments before deploying to production.
 
 Objective: The prime objective of this software project is to make the system capable enough so that it can easily manage more account information and other related processes with overall enhancement in performance, monitoring and reliability. Here, with the addition of a UAT environment, furthermore, the whole application is being tested before rolling it out avoiding unexpected issues in the production.
 
