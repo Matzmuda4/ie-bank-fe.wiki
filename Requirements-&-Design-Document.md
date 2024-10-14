@@ -1,6 +1,7 @@
 ## Introduction
 This Project is specifically a software upgrade for the pre-existing Bank Account Management System that is used by IE university, Madrid. It's purpose is to facilitate all processes related to the management of accounts in the IE Bank Corp. To keep up with the increasing demands of the arena, this upgrade is essential for improving customer-experience as the increasing complexity of customer needs requires more efficient account management and enhanced data handling capabilities.
 
+
 ### General System Description
 
 Purpose: This software update is designed to enhance the existing system by providing additional functionality to facilitate more effective data handling and customer engagement. This update adds a field to store the "Country" of each bank account in order to give the system better support for international customers. It will also leverage Azure Application Insights for monitoring, and be published into a User Acceptance Testing (UAT) platform to validate quality before the final release.
@@ -241,7 +242,16 @@ Reference links:
 ## Design
 
 ### FrontEnd
+
+
+<img width="1117" alt="Screenshot 2024-10-14 at 23 14 20" src="https://github.com/user-attachments/assets/2af662fc-c0d2-41ba-9d88-6aad7ada99ca">
+
+
 ### Backend
+<img width="365" alt="Screenshot 2024-10-14 at 23 15 06" src="https://github.com/user-attachments/assets/ebd2274e-438d-4629-ac72-0aa24a55031b">
+<img width="424" alt="Screenshot 2024-10-14 at 23 15 38" src="https://github.com/user-attachments/assets/bf44e618-c88e-47bf-b57f-6211582eb25e">
+
+
 
 ### Infrastructure Architecture design
 
