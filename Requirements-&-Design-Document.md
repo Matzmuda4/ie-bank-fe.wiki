@@ -58,21 +58,28 @@ The app must comply with industry-standard security protocols, ensuring safe dat
  -->
 
 ### Assumptions
-A numerous amount of Assumptions are being made for the foreseeable future and success of this project after this Software Upgrade:
+Several key assumptions are being made to ensure the success of the project after the software upgrade:
 
-* **Hardware and Software Availability**: The software will run on modern web browsers and common server environments. The hardware infrastructure needed for both local development and production (such as servers for hosting and databases) will be readily available.
+- **Stable Infrastructure**: It is assumed that the existing infrastructure at IE Bank Corp. will remain accessible and stable, allowing work to continue from previous systems. Any issues with the existing codebase, such as errors or poor design, could significantly slow development progress.
 
-* **Technology Stack Stability**: The underlying technologies such as Vue.js, Flask, and SQLAlchemy are assumed to be stable and well-supported during the development and maintenance phases.
+- **Package and Dependency Compatibility**: The third-party libraries, packages, and dependencies used in the project are assumed to be compatible and up to date. There will be no major compatibility issues that could disrupt development.
 
-* **Personnel Availability**: Sufficient developers, testers, and DevOps personnel will be available to manage the application through development, testing, deployment, and maintenance phases.
+- **Availability of Resources**: It is expected that the bank will maintain the necessary Azure subscription to support cloud hosting, CI/CD pipelines, and monitoring services. Additionally, the bank is assumed to be willing to cover the costs associated with these resources.
 
-* **External Services**: The system will rely on cloud services like Azure for hosting, CI/CD pipelines, and monitoring. It is assumed that these services will have high availability and be integrated seamlessly.
+- **Hardware and Software Availability**: Both local development environments and production infrastructure (including servers and databases) will be readily available to support the software's needs.
 
-* **Access to Testing Resources**: During the User Acceptance Testing (UAT) phase, the necessary personnel (business analysts) will have access to the application for validating new features in a controlled environment.
+- **Technology Stack Stability**: The technologies utilized in this project, including Vue.js, Flask, and SQLAlchemy, are assumed to be well-supported and stable throughout the development lifecycle.
 
-* **Compliance**: The application assumes compliance with industry regulations such as GDPR for user data management, especially in production environments, without needing significant redesigns.
+- **Personnel Availability**: There will be enough skilled developers, testers, and DevOps professionals available for the project's duration. It is also assumed that the team will have the necessary expertise to use the chosen technologies effectively.
 
-These assumptions are absolutely critical to the success of the software. Any changes to them may affect the design, timeline, or requirements of the project.
+- **External Services**: The assumption is made that Azure and other external services will provide high availability and seamless integration without any major disruptions.
+
+- **Access to Testing Resources**: During User Acceptance Testing (UAT), business analysts and necessary personnel will have access to the testing environment to verify the new features before deployment to production.
+
+- **Compliance with Regulations**: The application is assumed to be compliant with relevant regulations, such as GDPR, without requiring significant redesigns to handle user data securely.
+
+These assumptions are essential for the project's success. Any changes to these assumptions could impact the development timeline, system design, or overall project outcomes.
+
 
 <!-- TODO: Provide a list of assumptions that are made in the design of the software.
 
