@@ -692,7 +692,6 @@ This structured approach ensures a smooth transition from local development to i
 
 <!-- TODO: Describe how you have designed your release strategy. Include a description of the elements you need in order to deploy your code and infrastructure to each of the environments you have defined.
 -->
-### Release Strategy
 
 Our release strategy revolves around structured Continuous Integration (CI) and Continuous Delivery (CD) pipelines, ensuring a smooth, automated process for deploying code and infrastructure across different environments: Local Development, Cloud Development, and User Acceptance Testing (UAT). The strategy is implemented using GitHub Actions, Azure, and Infrastructure as Code (IaC) principles.
 
