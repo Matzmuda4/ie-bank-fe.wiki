@@ -388,9 +388,18 @@ For the UAT (User Acceptance Testing) environment, deployment is triggered eithe
 
 The GitHub flow supports the following key processes:
 
-* **Development** happens on feature branches, where commits can trigger deployments for early-stage testing.
+* **Development** happens on feature branches, where commits can trigger deployments for early-stage testing. 
+Here We See a commit Causing a deployment from the Infrastructure Workflow, However, UAT is skipped as it was a commit that called it and not a PR on Manual Trigger:
+<img width="691" alt="Screenshot 2024-10-15 at 15 46 38" src="https://github.com/user-attachments/assets/b7a1f837-2d14-46d6-ad22-c5a273f31173">
+<img width="593" alt="Screenshot 2024-10-15 at 15 47 05" src="https://github.com/user-attachments/assets/1e7f6181-1923-4576-8616-3a145afa9339">
+
+
 * **UAT** ensures that pull requests and merges to the main branch go through proper testing cycles.
+
+
 * **Manual triggers** are integrated into the workflow, allowing flexibility for deploying or testing at any stage without needing to commit or open a pull request.
+
+
 This strategy enforces continuous integration practices while maintaining the necessary checks to promote code stability and quality.
 
 ### Environments design
