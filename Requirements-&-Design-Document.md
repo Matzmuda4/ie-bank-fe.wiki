@@ -449,7 +449,6 @@ This represents a **48.8% reduction** in monthly costs per environment.
 ## Software modelling
 
 ### Use Case and Sequential model
-### Use Case and Sequential model
 
 | **Use Case Name** | Create Banking Account | View Banking Account | Delete Banking Account | Edit Banking Account |
 | --- | ---- | ---- | ---- | ---- |
