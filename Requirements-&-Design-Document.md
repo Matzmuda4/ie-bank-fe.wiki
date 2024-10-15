@@ -376,6 +376,7 @@ There should be a mockup for every different view in the application
 <img width="424" alt="Screenshot 2024-10-14 at 23 15 38" src="https://github.com/user-attachments/assets/bf44e618-c88e-47bf-b57f-6211582eb25e">
 
 ##Github Setup
+
 ### Git Feature Workflow Strategy
 
 
@@ -400,7 +401,6 @@ This strategy enforces continuous integration practices while maintaining the ne
 Describe the purpose of each environments and the components they are made of.
 -->
 
-## Release and Testing
 ### Release strategy
 
 <!-- TODO: Describe how you have designed your release strategy. Include a description of the elements you need in order to deploy your code and infrastructure to each of the environments you have defined.
