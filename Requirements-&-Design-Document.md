@@ -636,7 +636,6 @@ This strategy enforces continuous integration practices while maintaining the ne
 
 Describe the purpose of each environments and the components they are made of.
 -->
-### Environments Design
 
 The proposed banking application requires three main environments for development, testing, and deployment: a **Local Development Environment**, a **Cloud Development Environment**, and a **User Acceptance Test (UAT) Environment**. Each environment serves a unique purpose in the overall lifecycle of the application, ensuring that the system can be developed, tested, and validated at various stages.
 
