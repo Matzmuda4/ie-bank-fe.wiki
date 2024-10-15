@@ -158,68 +158,31 @@ the software such as:
 - Describe the outputs required: such as report formats, plotting, etc. 
 - Requirements Traceability Matrix: A Requirements Traceability Matrix (RTM) helps track the requirements and features of the software throughout the software process.
 -->
-1. **Home Page**
-   - The home page should provide links to the other key sections of the application, including account creation and account management.
+#### Requirements Traceability Matrix
 
-2. **Create Account**
-   - Users can initiate the account creation process by clicking a "Create Account" button. Required details include:
-     - a) Name
-     - b) Currency
-     - c) Country (newly added field).
+| **Requirement ID** | **Requirement Description**                                  | **Source**              | **Test Case ID**  |
+|--------------------|--------------------------------------------------------------|-------------------------|-------------------|
+| FR-01              | Home page provides links to key sections of the application. | Business Analysts       | TC-01             |
+| FR-02              | Users can create accounts with name, currency, and country.  | Business Analysts       | TC-02             |
+| FR-03              | Users can view specific account details using a unique ID.   | Business Analysts       | TC-03             |
+| FR-04              | Display supported currencies for each account.               | Business Analysts       | TC-04             |
+| FR-05              | Users can check the current balance of an account.           | Business Analysts       | TC-05             |
+| FR-06              | System shows the status (active/inactive) of each account.   | Business Analysts       | TC-06             |
+| FR-07              | Users can update account information, such as account name.  | Business Analysts       | TC-07             |
+| FR-08              | Users can delete an account using its unique ID.             | Business Analysts       | TC-08             |
+| FR-09              | Updates are reflected instantly on the frontend.             | System Design Document  | TC-09             |
+| FR-10              | Backend returns account details in JSON format via API.      | System Design Document  | TC-10             |
+| FR-11              | Database stores and retrieves account details.               | System Design Document  | TC-11             |
+| FR-12              | Backend components are unit tested using `pytest`.           | System Design Document  | TC-12             |
+| FR-13              | API routes are functionally tested to ensure proper behavior.| System Design Document  | TC-13             |
+| FR-14              | Backend must pass tests before deployment.                   | Development Guidelines  | TC-14             |
+| FR-15              | Frontend is automatically built and tested before deployment.| Development Guidelines  | TC-15             |
+| FR-16              | Azure resources are automatically provisioned.               | System Design Document  | TC-16             |
+| FR-17              | Automatic deployment to development environment on any branch push. | System Design Document  | TC-17         |
+| FR-18              | Deployment to UAT environment triggered by pull request to main branch. | Development Guidelines | TC-18         |
+| FR-19              | Main branch requires pull request for changes.               | Development Guidelines  | TC-19             |
+| FR-20              | Frontend and backend handle real-time data updates.          | System Design Document  | TC-20             |
 
-3. **Single Account Details**
-   - Users should be able to view specific account details by fetching the account using its unique ID.
-
-4. **Supported Currency Display**
-   - The application should display the supported currencies for each account.
-
-5. **Balance Inquiry Feature**
-   - Users should be able to check the current balance of any account.
-
-6. **Account Status View**
-   - The system must show the status (active/inactive) of each account.
-
-7. **Update Account Information**
-   - Users can change the name of an existing account through the frontend.
-
-8. **Account Deletion**
-   - The system should allow users to delete an account using its unique ID.
-
-9. **Immediate Account Visibility on Frontend**
-   - When a new account is created or edited, the updates should be instantly reflected on the webpage.
-
-10. **JSON API Response**
-    - Backend responses to GET requests should return a list of accounts in JSON format.
-
-11. **Database Account Storage**
-    - The database must securely store account details and make them retrievable upon request.
-
-12. **Backend Unit Tests**
-    - Backend components must be independently tested using `pytest` to ensure functionality.
-
-13. **API Route Functional Testing**
-    - All API routes should undergo functional testing to validate proper behavior.
-
-14. **Pre-deployment Backend Testing**
-    - The backend must pass automated tests before being deployed to any environment.
-
-15. **Frontend Build Validation**
-    - The frontend should be automatically built and tested for errors before deployment.
-
-16. **Azure Resource Automation**
-    - Infrastructure should be automatically provisioned in Azure using the provided Infrastructure as Code files.
-
-17. **Development Environment Auto Deployment**
-    - Code committed to any branch should trigger automatic deployment to the development environment.
-
-18. **UAT Environment Deployment**
-    - A pull request to the main branch should trigger deployment to the UAT environment.
-
-19. **Main Branch Protection**
-    - The main branch should be protected, requiring pull requests for any changes.
-
-20. **Real-time Data Handling**
-    - All frontend and backend systems should handle data updates in real-time to provide a seamless experience for the user.
 
 
 ### Non-functional requirements
