@@ -401,8 +401,9 @@ Here We See a commit Causing a deployment from the Infrastructure Workflow, Howe
 
 
 
-* **Manual triggers** are integrated into the workflow, allowing flexibility for deploying or testing at any stage without needing to commit or open a pull request.
-
+* **Manual triggers** are integrated into the workflow, allowing flexibility for deploying or testing at any stage without needing to commit or open a pull request. This is an extremely important process throughout creation so that the syntax of the code can be evaluated and debugging can be performed before automating the deployment process. This Process will trigger both Dev and UAT, first when the UAT Workflow logic was not yet added to the yml of each Be, Fe and Infra, I just used it to test Dev, Later using it to test both Dev and UAT:
+<img width="685" alt="Screenshot 2024-10-15 at 16 04 39" src="https://github.com/user-attachments/assets/7f183477-723f-4af3-b59b-758abd459600">
+<img width="594" alt="Screenshot 2024-10-15 at 16 04 58" src="https://github.com/user-attachments/assets/133a4f0b-14dc-4df5-bf52-1e56118eab87">
 
 This strategy enforces continuous integration practices while maintaining the necessary checks to promote code stability and quality.
 
