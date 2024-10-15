@@ -280,16 +280,36 @@ Reference links:
 - Azure App Service: https://learn.microsoft.com/en-us/azure/reliability/reliability-app-service?tabs=cli#availability-zone-support
 - PostgreSQL: https://learn.microsoft.com/en-us/azure/reliability/reliability-postgresql-flexible-server
 -->
-- **Backup and Restore**: 
-  - Enable point-in-time restore for Azure Database for PostgreSQL to recover data after any accidental deletion or corruption.
-- **Infrastructure as Code**: 
-  - Use ARM templates or Terraform for automated provisioning and recovery of infrastructure in Azure.
-- **Automated Resource Provisioning**: 
-  - All infrastructure resources should be deployable and recoverable through GitHub Actions.
-- **Quick Service Rebuild**: 
-  - Azure App Services (frontend and backend) should be capable of quick rebuilds in case of system failure.
-- **Deployment Slots for Rollbacks**: 
-  - Utilize deployment slots in Azure App Service to quickly rollback in case of deployment failure.
+- **NFR-011: Backup and Restore**
+  - Description: The system should enable point-in-time restore for Azure Database for PostgreSQL, allowing recovery from accidental data deletion or corruption.
+    - Azure Database for PostgreSQL: Must support point-in-time recovery to restore the database to a previous state.
+    - Recovery Time Objective (RTO): Restore the database within 1 hour of failure.
+    - Regular Backups: Daily automated backups to ensure minimal data loss.
+
+- **NFR-012: Infrastructure Automation**
+  - Description: Azure infrastructure resources must be fully deployable and recoverable using Infrastructure as Code (IaC) tools such as ARM templates or Terraform.
+    - ARM Templates: Ensure full automation of Azure resource creation and recovery.
+    - IaC Version Control: Store templates in GitHub for versioning and auditing.
+    - Rapid Recovery: Full infrastructure rebuild should not exceed 2 hours.
+
+- **NFR-013: Automated Resource Provisioning**
+  - Description: GitHub Actions should be used to automate provisioning and recovery of all resources during disaster recovery efforts.
+    - GitHub Workflows: Automate deployment and provisioning using pre-configured workflows.
+    - Continuous Integration: Trigger builds and recovery scripts automatically based on failures or alerts.
+    - Minimal Manual Intervention: All critical resources should be provisioned without manual configuration.
+
+- **NFR-014: Rebuild Capability**
+  - Description: Azure App Services should be able to be quickly rebuilt in case of unexpected failure or data corruption.
+    - Rebuild Time: Services should be capable of being rebuilt in under 1 hour.
+    - App Service Backup: Use automated backups to recover the latest application state.
+    - Service Monitoring: Continuous monitoring must alert the team in case a rebuild is necessary.
+
+- **NFR-015: Deployment Slots for Rollbacks**
+  - Description: Azure App Service deployment slots must be utilized to allow quick rollbacks if a new deployment introduces issues.
+    - Staging Slot: Create a staging slot for testing changes before promoting to production.
+    - Rollback Time: Rollbacks should occur within 10 minutes of detecting an issue.
+    - Testing Procedures: Ensure proper testing in deployment slots to minimize rollback occurrences.
+
 
 #### Business Continuity
 <!-- TODO: describe 5 non functional requirements for business continuity, which is the ability of an organization to maintain essential functions during, as well as after, a disaster has occurred. Business continuity aims to minimize the impact of a disaster on the organization.
@@ -297,16 +317,37 @@ Reference links:
 Reference links:
 - Business Continuity Management Program: https://learn.microsoft.com/en-us/azure/reliability/business-continuity-management-program
 -->
-- **Recovery Time Objective (RTO)**: 
-  - Define and implement recovery time objectives to restore critical functions within an acceptable time frame after system disruptions.
-- **Backup Policies**: 
-  - Establish regular backups for the database and essential application data to ensure quick recovery in case of data loss.
-- **Redundant Infrastructure**: 
-  - Ensure that key components of the system (e.g., database, app services) are backed by redundant infrastructure to handle potential failures.
-- **Disaster Recovery**: 
-  - Set up disaster recovery plans for critical services, ensuring that essential functions continue during any failure or service outage.
-- **Automated Failover**: 
-  - Implement automated failover strategies for Azure App Services and PostgreSQL to minimize downtime in case of hardware failures.
+
+- **NFR-016: Recovery Time Objective (RTO)**
+  - Description: Define and implement recovery time objectives to restore critical services and minimize downtime after system disruptions.
+    - RTO Target: Ensure that critical services are restored within 2 hours after any disruption.
+    - Regular Audits: Conduct regular audits to verify compliance with RTO standards.
+    - Testing: Perform scheduled recovery drills to validate RTO adherence.
+
+- **NFR-017: Backup Policies**
+  - Description: Implement robust backup policies to protect essential application data and ensure minimal data loss during system failures.
+    - Daily Backups: Ensure daily backups for both application data and the database.
+    - Retention Period: Maintain backups for at least 30 days for recovery purposes.
+    - Encrypted Backups: All backups must be encrypted to ensure data security.
+
+- **NFR-018: Redundant Infrastructure**
+  - Description: Maintain redundant infrastructure components to ensure system availability even in the event of failure.
+    - Redundant Database: Implement redundant PostgreSQL servers in different availability zones.
+    - Load Balancing: Use Azure load balancing to distribute traffic between redundant servers.
+    - Cross-region Redundancy: Enable cross-region redundancy for critical services.
+
+- **NFR-019: Disaster Recovery Planning**
+  - Description: Develop and implement comprehensive disaster recovery plans for critical services to minimize impact during outages.
+    - Disaster Recovery Plan: Establish clear procedures for recovering from catastrophic system failures.
+    - Data Recovery Drills: Perform bi-annual disaster recovery drills.
+    - Contingency Plan: Prepare contingency plans for manual intervention if automation fails.
+
+- **NFR-020: Automated Failover**
+  - Description: Implement automated failover systems to handle hardware failures and ensure continuity of service.
+    - Failover Systems: Configure Azure services with automated failover capabilities for both App Services and PostgreSQL.
+    - Failover Timeframe: Ensure failover completion within 5 minutes of system failure detection.
+    - Health Monitoring: Use continuous health checks to trigger failover when required.
+
 
 #### Cost management
 
@@ -317,43 +358,95 @@ Reference links:
 - Azure App Service: https://azure.microsoft.com/en-us/pricing/details/app-service/linux
 - PostgreSQL: https://azure.microsoft.com/en-us/pricing/details/postgresql/flexible-server/
 -->
-In our Project We will incur the following costs:
+In our Project, we will incur the following costs:
+
 | Resource                                   | Specification                                           | Estimated Monthly Cost (per environment)   | Notes                                                                      |
 |--------------------------------------------|---------------------------------------------------------|--------------------------------------------|----------------------------------------------------------------------------|
 | **Azure PostgreSQL Flexible Server**        | Burstable, Standard_B1ms | €30                                    | Can use Azure Reserved Instances |
 | **Azure App Service Plan for Linux**        | Basic Service Plan, B1        | €13                                    | Use Azure Dev/Test pricing when in a dev or UAT Env |
 | **Azure Application Insights**              | first 5 GB of data/month are Completely free for a certain period                       | €0(free)                                       | Assuming usage stays within "free" period.                                 |
 
-The following are ways in which we can reduce this cost fairly significantly in our first term:
+---
+
+#### Projected Monthly Costs:
+- **Total Cost per Environment**: €30 (Azure PostgreSQL) + €13 (Azure App Service) + €0 (Application Insights) = **€43 per environment**.
+
+---
+
+#### Cost Savings Initiatives
+
+The following are ways in which we can reduce this cost:
 
 - **Resource Sizing**:  
-  - Ensure Azure App Services and PostgreSQL are appropriately sized (e.g., B1 service plan) to meet the project’s performance needs while controlling costs.
+  Appropriately size Azure services (e.g., using the B1 service plan) to control costs and meet performance needs.
 
 - **Auto-scaling Configuration**:  
-  - Configure auto-scaling to avoid unnecessary resource usage and costs during low-traffic periods by automatically adjusting capacity.
+  Configure auto-scaling to reduce resource usage and costs during low-traffic periods by adjusting capacity automatically.
 
 - **Cost Monitoring**:  
-  - Utilize Azure Cost Management tools to regularly monitor cloud spend and set up alerts when exceeding predefined budget thresholds.
+  Use Azure Cost Management tools to monitor expenses and set up alerts when exceeding predefined budget thresholds.
 
 - **Optimized Storage**:  
-  - Use Azure PostgreSQL’s flexible server with storage size appropriate for the data volume to avoid over-provisioning and reduce costs.
+  Use Azure PostgreSQL’s flexible server with right-sized storage based on the project’s actual data requirements.
 
 - **Review and Optimize Resources**:  
-  - Regularly review Azure Advisor recommendations for optimizing the use of resources to cut costs, such as removing idle instances.
+  Regularly review Azure Advisor recommendations to remove idle instances and optimize resource usage.
+
+---
+
+#### Savings Calculation
+
+By implementing the above cost-saving measures, we project the following reductions:
+
+| Measure                       | Monthly Savings Potential (per environment) | Notes                                                |
+|-------------------------------|---------------------------------------------|------------------------------------------------------|
+| **Azure Reserved Instances**   | €10 (approx.)                               | 1-year or 3-year reserved instances for PostgreSQL    |
+| **Auto-scaling & Optimization**| €5                                          | Reduced over-provisioning during low-traffic periods  |
+| **Azure Dev/Test Pricing**     | €6                                          | Dev/UAT pricing for non-production environments       |
+
+---
+
+#### Total Projected Savings
+
+- **Original Cost**: €43 per environment
+- **Projected Savings**: €10 (Reserved Instances) + €5 (Auto-scaling) + €6 (Dev/Test Pricing) = **€21** 
+- **New Monthly Cost per Environment**: €43 - €21 = **€22**
+
+This represents a **48.8% reduction** in monthly costs per environment.
 
 
-#### System maintenance and support
+#### System Maintenance and Support
 
-<!-- TODO: describe 5 non functional requirements for system maintenance and support, which is the process of maintaining and supporting the system for end users in production. System maintenance and support aims to minimize the time and effort required to maintain and support the system.
+NFR-26: Monitoring and Alerting
 
-Reference links:
-- Azure Monitor overview: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
-- Azure Application Insights overview: https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview
-- Overview of Log Analytics in Azure Monitor: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview
-- Apply design principles and advanced operations: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/manage/design-principles
-- Workload operations in cloud management: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/manage/considerations/workload
+**Description**: The system must provide continuous monitoring for backend, frontend, and database components.
+- Azure Monitor and Application Insights will be configured to log system performance, usage, and error rates.
+- Alerts will be configured for system failures or performance degradation, notifying the support team for quick resolution.
 
--->
+NFR-27: Log Management
+
+**Description**: All critical logs (application, database, and security) should be collected and stored for audit and analysis.
+- Logs must be stored in Azure Log Analytics, allowing detailed querying and long-term retention.
+- Regular log reviews should be scheduled to detect and resolve issues before they escalate.
+
+NFR-28: Automatic Patch Management
+
+**Description**: The system must implement automated patching for the underlying infrastructure and application components.
+- Azure’s automatic updates for App Services and PostgreSQL must be enabled to ensure up-to-date security patches.
+- Maintenance windows should be scheduled during non-peak hours to apply patches with minimal downtime.
+
+NFR-29: Incident Response and Root Cause Analysis
+
+**Description**: In case of system failures, a formal incident response process should be in place.
+- Azure Monitor alerts should trigger incident reports, and the support team must conduct root cause analysis.
+- Reports should be generated after each incident to document the cause, resolution, and steps to prevent recurrence.
+
+NFR-30: Continuous Support and Documentation
+
+**Description**: The system must have ongoing support from the development and operations teams.
+- Detailed documentation on system setup, configuration, and common troubleshooting steps should be maintained.
+- Support personnel should have access to runbooks and knowledge base articles to handle frequently occurring issues.
+
 
 ## Software modelling
 
