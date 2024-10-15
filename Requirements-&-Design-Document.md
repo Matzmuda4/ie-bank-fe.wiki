@@ -584,7 +584,7 @@ As mentioned, The backend is built with **Flask** and follows a RESTful design. 
    - The pipeline runs automated tests (unit and functional) using **Pytest** and deploys the API to **Azure App Services** once the tests pass.
 
 6. **Environment Configuration & Security**:
-   - Environment variables, such as database credentials and API keys, are securely managed through Azure’s configuration settings. These environment variables are passed at runtime, ensuring sensitive data is not hardcoded into the codebase.
+   - Environment variables, such as database credentials and API keys, are securely managed. These environment variables are passed at runtime, ensuring sensitive data is not hardcoded into the codebase.
 
 Simple Homepage to Access the Database:
 
