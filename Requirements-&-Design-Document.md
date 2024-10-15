@@ -189,23 +189,42 @@ the software such as:
 ### Non-functional requirements
 
 #### Security
-<!-- TODO: describe 5 non functional requirements for application system security controls applied for each environment;
+<!-- TODO: describe 5 non-functional requirements for application system security controls applied for each environment;
 
 Reference links:
 - Azure App Service: https://learn.microsoft.com/en-us/azure/app-service/overview-security
 - Azure Database for PostgreSQL: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-security
 -->
 
-- **Web Security Features**: 
-  - Enable Web Application Firewall (WAF) and Azure AD authentication to guard against common web vulnerabilities.
-- **HTTPS Enforcement**: 
-  - Enforce HTTPS and SSL certificates for all communication in the app, ensuring secure data transmission between the frontend and backend.
-- **Authentication**: 
-  - Integrate Azure Active Directory (AAD) for user authentication and role-based access control in both the frontend and backend.
-- **Secure Environment Variables**: 
-  - Sensitive data, such as database connection strings and API keys, will be stored securely in Azure Environment Variables.
-- **Database Security**: 
-  - Implement firewall rules for Azure Database for PostgreSQL to allow access only from specified IP addresses.
+- **NFR-01: Web Security Features**
+  - **Description**: Web Application Firewall (WAF) and Azure AD authentication must be implemented to protect the application from common web vulnerabilities.
+    - **Development**: WAF should protect against basic threats in development.
+    - **Testing/UAT**: Both WAF and AD authentication should be enabled to secure the environment.
+    - **Production**: WAF and AD authentication must be strictly enforced to ensure secure access.
+
+- **NFR-02: HTTPS Enforcement**
+  - **Description**: HTTPS and SSL certificates must be enforced for secure communication between the frontend and backend.
+    - **Development**: HTTPS must be enabled for local environments.
+    - **Testing/UAT**: Full SSL enforcement with testing certificates.
+    - **Production**: Certificates from trusted authorities must secure communications.
+
+- **NFR-03: Authentication**
+  - **Description**: Azure Active Directory (AAD) must be integrated to manage user authentication and role-based access across environments.
+    - **Development**: Implement basic AD integration for testing purposes.
+    - **Testing/UAT**: Full AD-based role management must be used to restrict access.
+    - **Production**: Strict AD controls for authentication and permissions must be enforced.
+
+- **NFR-04: Secure Environment Variables**
+  - **Description**: Sensitive data such as database credentials must be securely stored using Azure Environment Variables.
+    - **Development**: Store local environment secrets securely in .env files.
+    - **Testing/UAT**: Ensure secrets are managed via environment variables.
+    - **Production**: All sensitive data must be stored in Azure Key Vault and accessed via secure environment variables.
+
+- **NFR-05: Database Security**
+  - **Description**: Firewall rules must be set for the Azure Database for PostgreSQL to allow access only from specific IPs.
+    - **Development**: Restrict database access to developer machines only.
+    - **Testing/UAT**: Restrict access to staging environments and team IP addresses.
+    - **Production**: Strict firewall rules to allow access only from the production app and trusted IPs.
 
 #### Availability and Reliability
 <!-- TODO: describe 5 non functional requirements for system availability, which is the time when the application must be available for use and times that are most acceptable for maintenance; and for system reliability, which is the probability that the system will operate without failure over a specified time period. Reliability aims to minimize system failures and downtime, while availability aims to maximize operational time.
@@ -220,16 +239,38 @@ Reference links:
 
 -->
 
-- **Auto-scaling**: 
-  - Configure auto-scaling for Azure App Services to dynamically handle traffic spikes without manual intervention.
-- **Deployment Slots**: 
-  - Utilize deployment slots in Azure App Service for blue-green deployments to reduce downtime during updates.
-- **High Availability**: 
-  - Set up read replicas for Azure Database for PostgreSQL to ensure high availability and minimize downtime.
-- **Monitoring and Alerts**: 
-  - Use Azure Application Insights for continuous monitoring of backend and frontend services, setting up alerts for service downtime or failure.
-- **Load Testing**: 
-  - Conduct regular load tests to ensure the system can handle high traffic loads without failure.
+#### Availability and Reliability
+
+- **NFR-06: System Uptime**
+  - **Description**: The system must maintain an availability rate of 99.95% to ensure minimal downtime during peak operation.
+    - **Azure App Service**: Must be deployed with automatic scaling enabled and utilize multiple Availability Zones for failover support.
+    - **Azure Database for PostgreSQL**: Configure with automatic failover and backup replication across Availability Zones.
+    - **Maintenance Window**: Regular maintenance should occur during non-peak hours, preferably between 2 AM and 5 AM.
+
+- **NFR-07: Auto-scaling Capabilities**
+  - **Description**: Auto-scaling should be configured to ensure that the system can handle traffic surges without manual intervention.
+    - **Azure App Service**: Must support dynamic scaling to handle increased load without performance degradation.
+    - **Azure Database for PostgreSQL**: Enable automatic scaling to manage database performance during high-traffic periods.
+    - **Load Balancing**: Use load balancers to distribute requests across instances to prevent overloads.
+
+- **NFR-08: Continuous Monitoring**
+  - **Description**: Monitoring must be enabled to track system health and send alerts in case of any issues.
+    - **Azure Monitor**: Configure to track application performance metrics and availability.
+    - **Azure Application Insights**: Set up alerts for downtime, performance degradation, or unexpected failures in services.
+    - **Response Time**: Alerts must be reviewed and addressed within 30 minutes to ensure rapid response to issues.
+
+- **NFR-09: Load Testing**
+  - **Description**: The system should undergo regular load testing to ensure it can manage peak usage efficiently.
+    - **Azure Load Testing**: Conduct simulations for expected peak traffic conditions to evaluate system performance.
+    - **Stress Tests**: Perform stress tests to determine the system's breaking points and how it handles recovery.
+    - **Testing Schedule**: Load testing should be conducted at least quarterly, especially after major updates.
+
+- **NFR-10: Disaster Recovery**
+  - **Description**: The system must have a disaster recovery plan in place to ensure recovery in case of system failure.
+    - **Azure Backup**: Ensure regular backups of all critical components, including databases, to enable restoration.
+    - **Azure Site Recovery**: Enable site recovery services to minimize downtime during a failure or disaster.
+    - **Recovery Time Objective (RTO)**: The system must be restored to operational status within 2 hours of any catastrophic failure.
+
 
 #### Recoverability
 <!-- TODO: describe 5 non functional requirements for system recoverability, which is the ability to restore the system to a specified operational level after a disaster or other failure. Recoverability aims to minimize the time and data lost during a system failure.
