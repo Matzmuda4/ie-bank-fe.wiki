@@ -757,7 +757,7 @@ This strategy ensures that the release process is fully automated, scalable, and
 
 ## Software Quality Assurance (SQA)
 
-### Test plan# 
+### Test plan
 
 <!-- TODO: The following Test Plan sections contain a project-specific description of testing for this project.
 - Testing Approach: A general overview of the plan for testing the entire system is given here. Included are how each major group of software features will be tested, major testing activities, techniques, and testing tools to be used.
@@ -765,7 +765,7 @@ This strategy ensures that the release process is fully automated, scalable, and
 
 Given the limited time and resources available for testing in this assignment, limit the scope to the tests to be performed on the backend API
 -->
-### Test Plan
+
 
 #### Testing Approach
 
