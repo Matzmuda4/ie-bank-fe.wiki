@@ -513,13 +513,40 @@ There should be a mockup for every different view in the application
 -->
 
 ### FrontEnd
+As previously mentioned, the frontend is built using **Vue.js** and relies heavily on **Vue Router** and **Axios** to handle navigation and API requests:
 
+1. **Vue Components**: Each view of the application, such as the homepage, account creation, and account management, is handled by individual Vue components. For example:
+   - `Homepage.vue`: Defines the structure of the home page and includes a button to navigate to the "Accounts" page.
+   - `AppAccounts.vue`: Displays the list of accounts retrieved from the backend API. It makes GET requests to the backend using Axios and renders the data on the page.
+
+2. **Routing**: 
+   - **Vue Router** is used to define multiple routes within the app (`/`, `/accounts`, etc.). These routes map to Vue components such as `AppAccounts.vue`, enabling navigation between the home page and the accounts section.
+   - The **router.js** file configures the paths and links Vue components to specific URLs (e.g., `/accounts` loads the `AppAccounts.vue` component).
+
+3. **Axios Integration**: 
+   - **Axios** is used to handle all HTTP requests. For example, when creating an account, a POST request is made to the `/accounts` API endpoint:
+     ```js
+     axios.post('/accounts', { name: this.name, currency: this.currency, country: this.country })
+     ```
+   - When viewing all accounts, a GET request is made to retrieve account data from the backend and display it in a list.
+
+4. **Form Validation and Data Binding**:
+   - Forms in components like `CreateAccount.vue` use two-way data binding with `v-model` to capture and bind input fields (name, currency, country) to the Vue instance data. This ensures data integrity before submission.
+
+5. **Deployment Pipeline**:
+   - The frontend is deployed using **GitHub Actions**. The pipeline includes steps for installing dependencies (`npm install`), building the Vue app (`npm run build`), and uploading the built app as an artifact to Azure App Service.
+
+The Following is the UI curated from the program when it is deployed either locally or to Azure:
+<img width="555" alt="Screenshot 2024-10-15 at 20 19 21" src="https://github.com/user-attachments/assets/2c6617fb-08da-42ec-b990-c11097e4e282">
 
 <img width="1117" alt="Screenshot 2024-10-14 at 23 14 20" src="https://github.com/user-attachments/assets/2af662fc-c0d2-41ba-9d88-6aad7ada99ca">
 
 
 ### Backend
+Simple Homepage to Access the Database
 <img width="365" alt="Screenshot 2024-10-14 at 23 15 06" src="https://github.com/user-attachments/assets/ebd2274e-438d-4629-ac72-0aa24a55031b">
+
+POSTGRESQL DATABASE
 <img width="424" alt="Screenshot 2024-10-14 at 23 15 38" src="https://github.com/user-attachments/assets/bf44e618-c88e-47bf-b57f-6211582eb25e">
 
 ## Github Set up
