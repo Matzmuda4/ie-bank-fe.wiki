@@ -451,8 +451,8 @@ This represents a **48.8% reduction** in monthly costs per environment.
 ### Use Case and Sequential model
 ### Use Case and Sequential model
 
-| **Use Case Name** | Create Account | View Account | Delete Account | Edit Account |
-| --- | --- | --- | --- | --- |
+| **Use Case Name** | Create Banking Account | View Banking Account | Delete Banking Account | Edit Banking Account |
+| --- | ---- | ---- | ---- | ---- |
 | **Summary** | A user creates a new account by entering details(Name, Currency type and Country). | A user views the details of an existing account. | A user deletes an existing account. | A user edits the details of an existing account(Name, Currency type and Country). |
 | **Basic Flow** | 1. User clicks "Create Account".<br>2. System prompts for details (Name, Currency, Country).<br>3. User enters the information.<br>4. System validates and stores the account. | 1. User requests to view an account.<br>2. System displays account list.<br>3. User selects an account.<br>4. System shows account details. | 1. User selects the account to delete.<br>2. System prompts for confirmation.<br>3. User confirms.<br>4. System deletes the account. | 1. User selects the account to edit.<br>2. System displays current account info.<br>3. User edits account details.<br>4. System saves the changes. |
 | **Alternative Flows** | 1. If required fields are missing, the system will prompt the user again.<br>2. If validation fails, the account is not created. | If the account is not found, an error is displayed. | If the user cancels the action, the account is not deleted. | If validation fails, changes are not saved, and an error is shown. |
