@@ -239,8 +239,6 @@ Reference links:
 
 -->
 
-#### Availability and Reliability
-
 - **NFR-06: System Uptime**
   - **Description**: The system must maintain an availability rate of 99.95% to ensure minimal downtime during peak operation.
     - **Azure App Service**: Must be deployed with automatic scaling enabled and utilize multiple Availability Zones for failover support.
@@ -367,34 +365,34 @@ In our Project, we will incur the following costs:
 | **Azure Application Insights**              | first 5 GB of data/month are Completely free for a certain period                       | €0(free)                                       | Assuming usage stays within "free" period.                                 |
 
 ---
+_** Projected Monthly Costs:**_
 
-#### Projected Monthly Costs:
 - **Total Cost per Environment**: €30 (Azure PostgreSQL) + €13 (Azure App Service) + €0 (Application Insights) = **€43 per environment**.
 
 ---
 
-#### Cost Savings Initiatives
+_**Cost Savings Initiatives(NFR's)**_
 
 The following are ways in which we can reduce this cost:
 
-- **Resource Sizing**:  
+- NFR-21: **Resource Sizing**:  
   Appropriately size Azure services (e.g., using the B1 service plan) to control costs and meet performance needs.
 
-- **Auto-scaling Configuration**:  
+- NFR-22: **Auto-scaling Configuration**:  
   Configure auto-scaling to reduce resource usage and costs during low-traffic periods by adjusting capacity automatically.
 
-- **Cost Monitoring**:  
+- NFR-23: **Cost Monitoring**:  
   Use Azure Cost Management tools to monitor expenses and set up alerts when exceeding predefined budget thresholds.
 
-- **Optimized Storage**:  
+- NFR-24: **Optimized Storage**:  
   Use Azure PostgreSQL’s flexible server with right-sized storage based on the project’s actual data requirements.
 
-- **Review and Optimize Resources**:  
+- NFR-25: **Review and Optimize Resources**:  
   Regularly review Azure Advisor recommendations to remove idle instances and optimize resource usage.
 
 ---
 
-#### Savings Calculation
+_**Savings Calculation**_
 
 By implementing the above cost-saving measures, we project the following reductions:
 
@@ -406,7 +404,7 @@ By implementing the above cost-saving measures, we project the following reducti
 
 ---
 
-#### Total Projected Savings
+_**Total Projected Savings**_
 
 - **Original Cost**: €43 per environment
 - **Projected Savings**: €10 (Reserved Instances) + €5 (Auto-scaling) + €6 (Dev/Test Pricing) = **€21** 
