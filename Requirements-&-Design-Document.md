@@ -829,3 +829,16 @@ Unit test cases include:
 - **Continuous Integration (CI)**: Automated GitHub Actions workflows ensure tests run on each commit or pull request.
 
 The test plan ensures that critical backend functions are thoroughly tested, helping maintain code quality and robustness throughout the development lifecycle.
+### User Acceptance Testing (UAT)
+
+User Acceptance Testing (UAT) is a crucial phase in the software testing lifecycle where the application is tested by the end users or business stakeholders to validate if it meets their requirements and works as expected in real-world scenarios. This testing is performed in the **UAT environment**, which mimics the production environment closely.
+
+#### UAT Testing Approach
+
+- **Goal**: Verify that all features meet the business needs and work as expected in a real-world scenario.
+- **Testers**: Business stakeholders or a sample group of end users perform UAT.
+- **Test Cases**: UAT focuses on functional validation from the user’s perspective, ensuring ease of use and completeness of features like account creation, updates, and deletion.
+- **Process**:
+  1. Testers perform key actions, such as creating or viewing accounts, and validate if results match expectations.
+  2. Any issues found are reported, and the development team will address them before production deployment.
+- **Final Review**: The system must pass UAT successfully before being promoted to the production environment.
