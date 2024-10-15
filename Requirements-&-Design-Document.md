@@ -160,28 +160,29 @@ the software such as:
 -->
 #### Requirements Traceability Matrix
 
-| **Requirement ID** | **Requirement Description**                                  | **Source**              | **Test Case ID**  |
-|--------------------|--------------------------------------------------------------|-------------------------|-------------------|
-| FR-01              | Home page provides links to key sections of the application. | Business Analysts       | TC-01             |
-| FR-02              | Users can create accounts with name, currency, and country.  | Business Analysts       | TC-02             |
-| FR-03              | Users can view specific account details using a unique ID.   | Business Analysts       | TC-03             |
-| FR-04              | Display supported currencies for each account.               | Business Analysts       | TC-04             |
-| FR-05              | Users can check the current balance of an account.           | Business Analysts       | TC-05             |
-| FR-06              | System shows the status (active/inactive) of each account.   | Business Analysts       | TC-06             |
-| FR-07              | Users can update account information, such as account name.  | Business Analysts       | TC-07             |
-| FR-08              | Users can delete an account using its unique ID.             | Business Analysts       | TC-08             |
-| FR-09              | Updates are reflected instantly on the frontend.             | System Design Document  | TC-09             |
-| FR-10              | Backend returns account details in JSON format via API.      | System Design Document  | TC-10             |
-| FR-11              | Database stores and retrieves account details.               | System Design Document  | TC-11             |
-| FR-12              | Backend components are unit tested using `pytest`.           | System Design Document  | TC-12             |
-| FR-13              | API routes are functionally tested to ensure proper behavior.| System Design Document  | TC-13             |
-| FR-14              | Backend must pass tests before deployment.                   | Development Guidelines  | TC-14             |
-| FR-15              | Frontend is automatically built and tested before deployment.| Development Guidelines  | TC-15             |
-| FR-16              | Azure resources are automatically provisioned.               | System Design Document  | TC-16             |
-| FR-17              | Automatic deployment to development environment on any branch push. | System Design Document  | TC-17         |
-| FR-18              | Deployment to UAT environment triggered by pull request to main branch. | Development Guidelines | TC-18         |
-| FR-19              | Main branch requires pull request for changes.               | Development Guidelines  | TC-19             |
-| FR-20              | Frontend and backend handle real-time data updates.          | System Design Document  | TC-20             |
+| **Requirement ID** | **Description**                                         | **Inputs**                                                | **Validation**                                  | **Outputs**                                             | **Test Case ID** |
+|--------------------|---------------------------------------------------------|-----------------------------------------------------------|-------------------------------------------------|----------------------------------------------------------|-------------------|
+| FR-01              | Home page provides links to key sections of the app.    | User request to load the homepage.                         | Page loads with functional links to other pages.| Homepage displays with all links visible.                  | TC-01             |
+| FR-02              | Users can create accounts with name, currency, country. | Name, Currency, Country (new field).                       | All fields must be filled and valid.            | New account created and stored in the database.            | TC-02             |
+| FR-03              | Retrieve details of specific account using unique ID.   | Account ID                                                 | Valid account ID.                              | JSON response with account details.                       | TC-03             |
+| FR-04              | Display supported currencies for each account.          | Account ID                                                 | Valid account data.                             | List of supported currencies shown on the page.            | TC-04             |
+| FR-05              | Check the current balance of an account.                | Account ID                                                 | Valid account ID.                              | Current account balance displayed.                        | TC-05             |
+| FR-06              | Show status (active/inactive) of each account.          | Account ID                                                 | Valid account data.                             | Account status shown on the webpage.                       | TC-06             |
+| FR-07              | Update account name for an existing account.            | Account ID, New Account Name                               | All fields are valid and ID exists.            | Account name updated and reflected on the frontend.        | TC-07             |
+| FR-08              | Delete an account by its unique ID.                     | Account ID                                                 | Valid account ID.                              | Account deleted and removed from the database.             | TC-08             |
+| FR-09              | Newly created/edited accounts appear on frontend.       | New account data                                           | Changes are properly applied.                  | Webpage instantly reflects newly created or edited accounts. | TC-09             |
+| FR-10              | Backend returns account list in JSON format via API.    | API GET request                                            | Valid API request.                             | JSON response with list of all accounts.                   | TC-10             |
+| FR-11              | Database stores and retrieves account details.          | Account data                                               | Valid account data stored in DB.               | Account details securely stored and retrievable.            | TC-11             |
+| FR-12              | Backend unit tests using `pytest`                       | Unit test inputs                                           | Tests pass with expected results.              | Tests successfully validate backend functionality.          | TC-12             |
+| FR-13              | API routes undergo functional testing.                  | API requests for each route                                | API responds with expected data.               | Tests ensure all API routes function as intended.           | TC-13             |
+| FR-14              | Backend must pass automated tests before deployment.    | Backend code                                               | Tests pass successfully before deployment.     | Backend deployed only after successful tests.               | TC-14             |
+| FR-15              | Frontend build and test before deployment.              | Frontend code                                              | Tests pass and frontend builds correctly.      | Frontend deployed only after successful build.              | TC-15             |
+| FR-16              | Automatically provision resources in Azure.             | Infrastructure as Code (IaC) files                         | Correct execution of Azure provisioning scripts.| Resources are provisioned automatically in Azure.          | TC-16             |
+| FR-17              | Auto deployment to development environment.             | Code commit to any branch                                  | CI/CD pipeline triggers deployment.            | App deployed to development environment.                    | TC-17             |
+| FR-18              | Auto deployment to UAT on pull request to main.         | Pull request to main branch                                | Pull request triggers CI/CD pipeline.          | App deployed to UAT environment.                           | TC-18             |
+| FR-19              | Main branch requires pull requests for changes.         | Change request to main branch                              | Pull request required for all main branch changes. | Only authorized changes made to main branch.                | TC-19             |
+| FR-20              | Real-time data handling between frontend and backend.   | Account data                                               | Data updates handled correctly between FE and BE. | Data updates appear in real-time on both frontend and backend. | TC-20             |
+
 
 
 
