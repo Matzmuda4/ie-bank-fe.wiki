@@ -693,6 +693,67 @@ This structured approach ensures a smooth transition from local development to i
 
 <!-- TODO: Describe how you have designed your release strategy. Include a description of the elements you need in order to deploy your code and infrastructure to each of the environments you have defined.
 -->
+### Release Strategy
+
+Our release strategy revolves around structured Continuous Integration (CI) and Continuous Delivery (CD) pipelines, ensuring a smooth, automated process for deploying code and infrastructure across different environments: Local Development, Cloud Development, and User Acceptance Testing (UAT). The strategy is implemented using GitHub Actions, Azure, and Infrastructure as Code (IaC) principles.
+
+---
+
+#### 1. Development Environment Deployment
+- **Trigger**: Code pushed to any branch starts the CI process.
+- **CI Process**:
+  - Run unit tests for both frontend (Vue.js) and backend (Flask) applications.
+  - Lint code for quality and consistency.
+  - Build frontend and package backend.
+  - Deploy infrastructure components using Bicep templates.
+  - Deploy the built Vue.js and Flask applications to the Cloud Development environment via Azure.
+- **Purpose**: Enables rapid feedback and iteration by deploying the latest changes to a development environment where developers can test features in real-time.
+
+---
+
+#### 2. UAT Environment Deployment
+- **Trigger**: A pull request to the main branch from the development branch initiates UAT deployment.
+- **CD Process**:
+  - Deploy the same infrastructure and application setup as in development using Azure Bicep templates.
+  - Run integration tests to ensure end-to-end functionality.
+  - Perform smoke tests to verify the core features of the application in the UAT environment.
+- **Purpose**: This environment mimics production, allowing business analysts and testers to validate features before moving to production.
+
+---
+
+#### 3. Infrastructure as Code (IaC) Automation
+- **Deployment Configuration**:
+  - All infrastructure components, including Azure App Service and PostgreSQL, are provisioned and managed using Bicep templates.
+  - Version control is maintained for infrastructure code, ensuring that any change to infrastructure is traceable and auditable.
+  - GitHub Actions workflows handle the automatic creation or update of resource groups, web apps, and databases in both Development and UAT environments.
+- **Rollback Mechanism**: In case of failure, GitHub Actions use Bicep’s incremental deployment to automatically revert to the last successful deployment.
+
+---
+
+#### 4. Production Deployment
+- **Trigger**: After successful testing in UAT, a pull request is made, triggering a production deployment.
+- **Production Workflow**:
+  - The same deployment process from UAT is applied to ensure consistency.
+  - Application Insights is integrated to monitor performance, errors, and logs in real time.
+- **Purpose**: Ensures that only thoroughly tested code is deployed to production, minimizing the chances of errors.
+
+---
+
+#### 5. Monitoring and Rollbacks
+- **Monitoring**:
+  - Azure Application Insights monitors all environments for performance issues, errors, and uptime.
+  - Alerts are configured for key metrics, ensuring the team is notified immediately if an issue occurs.
+- **Rollback Strategy**:
+  - Automatic rollback is triggered if any failure occurs during deployment.
+  - Manual rollback can be initiated by redeploying the previous successful release in the event of post-release issues.
+
+---
+
+#### 6. Manual Trigger Options
+- **Manual Deployment**: Each deployment can also be manually triggered through GitHub Actions, providing flexibility for specific releases or updates that require manual intervention.
+
+This strategy ensures that the release process is fully automated, scalable, and capable of quickly responding to any failures or issues while maintaining a stable, consistent infrastructure across all environments.
+
 
 ## Software Quality Assurance (SQA)
 
@@ -704,3 +765,67 @@ This structured approach ensures a smooth transition from local development to i
 
 Given the limited time and resources available for testing in this assignment, limit the scope to the tests to be performed on the backend API
 -->
+### Test Plan
+
+#### Testing Approach
+
+This project adopts a comprehensive testing approach focused on both **functional** and **unit tests** for the backend API. The goal is to ensure that the API endpoints and model components work as expected under various scenarios. We will leverage **pytest** for automation, running tests both during local development and within the CI pipeline. 
+
+#### Functional Tests
+
+Functional tests focus on validating the behavior of the Flask application routes, ensuring that key actions such as account creation, retrieval, updating, and deletion perform as expected. The tests simulate real-world interactions with the API to verify proper operation under various conditions.
+
+Functional test cases include:
+
+- **Test: Retrieve All Accounts**
+  - Verifies that the API successfully retrieves all accounts as a JSON list.
+  - **Test case**: `test_get_accounts()`
+
+- **Test: Create Account**
+  - Ensures a new account can be created with the proper inputs (name, currency, country).
+  - **Test case**: `test_create_account()`
+
+- **Test: Retrieve Account by ID**
+  - Confirms that a specific account can be retrieved by its unique ID.
+  - **Test case**: `test_get_single_account()`
+
+- **Test: Update Account**
+  - Validates the API’s ability to modify account details and ensure the changes are reflected.
+  - **Test case**: `test_update_account()`
+
+- **Test: Delete Account**
+  - Ensures the API allows for deleting an account by its ID.
+  - **Test case**: `test_delete_account()`
+
+- **Test: Incorrect URL Handling**
+  - Confirms that incorrect routes return a 404 status code, verifying error handling.
+  - **Test case**: `test_dummy_wrong_path()`
+
+#### Unit Tests
+
+Unit tests focus on individual components of the backend, primarily the `Account` model, ensuring that each field and property is correctly initialized, and the default values behave as expected.
+
+Unit test cases include:
+
+- **Test: Account Model Creation**
+  - Ensures that creating a new `Account` instance correctly initializes all fields (e.g., name, currency, account number, balance, status).
+  - **Test case**: `test_create_account()`
+
+- **Test: Default Account Status**
+  - Verifies that when an account is created, the default status is set to 'Active'.
+  - **Test case**: `test_default_status()`
+
+#### Benefits of Testing
+
+- **Early Detection**: Automated testing catches bugs early in the development cycle, preventing issues from reaching production.
+- **Code Quality**: By validating key routes and model components, we ensure a robust, reliable codebase.
+- **Automation**: Testing is integrated into the CI pipeline, meaning tests run on every push, ensuring the latest changes are always verified.
+- **Regression Prevention**: Tests act as a safeguard, ensuring new changes do not inadvertently break existing functionality.
+- **Continuous Monitoring**: Tests run in local and cloud development environments, providing consistent feedback to developers.
+
+#### Tools and Techniques
+- **Pytest**: A versatile testing framework used to execute both functional and unit tests.
+- **Flask Testing Client**: Used to simulate HTTP requests for functional tests.
+- **Continuous Integration (CI)**: Automated GitHub Actions workflows ensure tests run on each commit or pull request.
+
+The test plan ensures that critical backend functions are thoroughly tested, helping maintain code quality and robustness throughout the development lifecycle.
