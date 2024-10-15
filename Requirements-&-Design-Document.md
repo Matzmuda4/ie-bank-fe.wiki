@@ -415,35 +415,35 @@ This represents a **48.8% reduction** in monthly costs per environment.
 
 #### System Maintenance and Support
 
-NFR-26: Monitoring and Alerting
+- **NFR-026: Monitoring and Alerting**
+  - Description: Continuous monitoring of backend, frontend, and database systems is critical to detect and resolve issues promptly.
+    - Azure Monitor: Configure Azure Monitor and Application Insights to log system metrics and error rates.
+    - Alerts: Set up alerts to notify the support team when performance thresholds are breached or failures occur.
+    - Response Time: Alerts must be responded to within 15 minutes.
 
-**Description**: The system must provide continuous monitoring for backend, frontend, and database components.
-- Azure Monitor and Application Insights will be configured to log system performance, usage, and error rates.
-- Alerts will be configured for system failures or performance degradation, notifying the support team for quick resolution.
+- **NFR-027: Log Management**
+  - Description: Proper log management is essential for troubleshooting and auditing.
+    - Azure Log Analytics: All logs (application, database, and security) must be stored in Azure Log Analytics for detailed querying.
+    - Log Retention: Logs should be retained for 90 days to support compliance and auditing requirements.
+    - Proactive Review: Scheduled reviews of logs must be conducted bi-weekly to identify potential issues.
 
-NFR-27: Log Management
+- **NFR-028: Automatic Patch Management**
+  - Description: Ensure that all system components are up-to-date with the latest security patches.
+    - Azure Patching: Enable automatic patching for Azure App Services and PostgreSQL.
+    - Maintenance Windows: Schedule maintenance during non-peak hours to apply patches with minimal disruption (e.g., between 2 AM – 5 AM).
+    - Zero Downtime: Ensure the application remains accessible during patching by using deployment slots or downtime scheduling.
 
-**Description**: All critical logs (application, database, and security) should be collected and stored for audit and analysis.
-- Logs must be stored in Azure Log Analytics, allowing detailed querying and long-term retention.
-- Regular log reviews should be scheduled to detect and resolve issues before they escalate.
+- **NFR-029: Incident Response and Root Cause Analysis**
+  - Description: A formal incident response process should be established to handle system failures.
+    - Incident Reporting: Automatically trigger incident reports when Azure Monitor detects a critical failure.
+    - Root Cause Analysis: Conduct root cause analysis (RCA) within 24 hours after an incident.
+    - RCA Documentation: Reports must include the issue cause, resolution steps, and measures to prevent recurrence.
 
-NFR-28: Automatic Patch Management
-
-**Description**: The system must implement automated patching for the underlying infrastructure and application components.
-- Azure’s automatic updates for App Services and PostgreSQL must be enabled to ensure up-to-date security patches.
-- Maintenance windows should be scheduled during non-peak hours to apply patches with minimal downtime.
-
-NFR-29: Incident Response and Root Cause Analysis
-
-**Description**: In case of system failures, a formal incident response process should be in place.
-- Azure Monitor alerts should trigger incident reports, and the support team must conduct root cause analysis.
-- Reports should be generated after each incident to document the cause, resolution, and steps to prevent recurrence.
-
-NFR-30: Continuous Support and Documentation
-
-**Description**: The system must have ongoing support from the development and operations teams.
-- Detailed documentation on system setup, configuration, and common troubleshooting steps should be maintained.
-- Support personnel should have access to runbooks and knowledge base articles to handle frequently occurring issues.
+- **NFR-030: Continuous Support and Documentation**
+  - Description: The system must be actively supported by development and operations teams with robust documentation.
+    - Knowledge Base: Maintain a knowledge base with runbooks, troubleshooting steps, and architectural documentation.
+    - 24/7 Support: Ensure 24/7 availability of support personnel to address critical issues.
+    - Documentation Update: Update documentation quarterly to reflect system changes and new features.
 
 
 ## Software modelling
