@@ -349,7 +349,7 @@ Reference links:
     - Health Monitoring: Use continuous health checks to trigger failover when required.
 
 
-#### Cost management
+### Cost management
 
 <!-- TODO: describe 5 non functional requirements for cost management, which is the process of planning and controlling the budget of a project or business. Cost management aims to minimize the cost of the project or business.
 
