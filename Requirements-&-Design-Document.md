@@ -394,7 +394,11 @@ Here We See a commit Causing a deployment from the Infrastructure Workflow, Howe
 <img width="593" alt="Screenshot 2024-10-15 at 15 47 05" src="https://github.com/user-attachments/assets/1e7f6181-1923-4576-8616-3a145afa9339">
 
 
-* **UAT** ensures that pull requests and merges to the main branch go through proper testing cycles.
+* **UAT** ensures that pull requests and merges to the main branch go through proper testing cycles and only deploy the software to the UAT environment. This is deeply important for ensuring proper functionality before merging a branch to main, as this must be done through a pull request that activates deployment, it also allows for deployment when merging all branches of our Backend, Frontend And Infra to main with the added changes of the Software Update, Ensuring automatic deployment when finalizing our application:
+<img width="688" alt="Screenshot 2024-10-15 at 15 56 17" src="https://github.com/user-attachments/assets/5c24fd60-29b1-4ddb-b72f-e5f91b525c78">
+<img width="600" alt="Screenshot 2024-10-15 at 15 56 44" src="https://github.com/user-attachments/assets/c36ca08b-0c66-4d26-9fbd-1131f043f57e">
+
+
 
 
 * **Manual triggers** are integrated into the workflow, allowing flexibility for deploying or testing at any stage without needing to commit or open a pull request.
