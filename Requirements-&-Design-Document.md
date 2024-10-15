@@ -569,14 +569,8 @@ As mentioned, The backend is built with **Flask** and follows a RESTful design. 
 3. **Error Handling & Validation**:
    - The API includes input validation to ensure that all required fields are present (e.g., name, currency, and country). Errors are handled using standard HTTP status codes, with 400 for bad requests or 404 for not found.
 
-4. **Testing (Unit & Functional)**:
+4. **Testing (Explained more in depth below)**:
    - The backend uses **Pytest** for both unit and functional testing. Unit tests validate the business logic and database interactions, while functional tests ensure that the API routes behave as expected.
-     - For example, a test for the account creation route would look like this:
-       ```python
-       def test_create_account(testing_client):
-           response = testing_client.post('/accounts', json={'name': 'John Doe', 'currency': '€', 'country': 'Finland'})
-           assert response.status_code == 200
-       ```
 
 5. **CI/CD with GitHub Actions**:
    - The backend is integrated with a **CI/CD pipeline** that automatically builds and tests the backend on every push. The tests must pass before the code is deployed to either the development or UAT environments.
