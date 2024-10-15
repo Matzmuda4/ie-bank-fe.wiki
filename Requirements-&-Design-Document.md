@@ -636,6 +636,58 @@ This strategy enforces continuous integration practices while maintaining the ne
 
 Describe the purpose of each environments and the components they are made of.
 -->
+### Environments Design
+
+The proposed banking application requires three main environments for development, testing, and deployment: a **Local Development Environment**, a **Cloud Development Environment**, and a **User Acceptance Test (UAT) Environment**. Each environment serves a unique purpose in the overall lifecycle of the application, ensuring that the system can be developed, tested, and validated at various stages.
+
+---
+
+#### Local Development Environment
+- **Purpose**: This environment is designed for developers to write, test, and debug code locally. It provides a controlled setting where changes can be made without affecting the live system or shared development instances.
+- **Components**:
+  - **Frontend**: Runs Vue.js locally using Node.js.
+  - **Backend**: Flask is executed locally with SQLite as the database for easy setup.
+  - **Testing Tools**: Local unit and functional testing is performed with `pytest`.
+  - **Configuration**: Local .env for environment-specific settings. CORS enabled, allows frontend-backend communication on different local ports.
+
+---
+
+#### Cloud Development Environment
+- **Purpose**: A shared environment for integration testing. This environment is hosted on Azure and used for deploying changes from any development branch to ensure all components (frontend, backend, and database) integrate well before moving to UAT.
+- **Components**:
+  - **Frontend**: Deployed on Azure App Service.
+  - **Backend**: Hosted on Azure App Service, connected to an Azure PostgreSQL database.
+  - **Database**: Uses Azure PostgreSQL Flexible Server for persistent storage.
+  - **CI/CD**: Changes are automatically deployed to this environment using GitHub Actions, with Azure monitoring and logging enabled through Azure Application Insights.
+
+---
+
+#### User Acceptance Test (UAT) Environment
+- **Purpose**: The UAT environment is used by business analysts and stakeholders to validate the system before it goes to production. It closely mimics the production environment to ensure that everything functions as expected under real-world conditions.
+- **Components**:
+  - **Frontend**: Deployed on Azure App Service with UAT-specific configurations.
+  - **Backend**: Runs on Azure App Service and connects to a separate UAT Azure PostgreSQL database.
+  - **Database**: A dedicated Azure PostgreSQL Flexible Server instance for UAT to keep the testing data isolated.
+  - **CI/CD**: Pull requests to the main branch trigger automatic deployments to UAT via GitHub Actions.
+  - **Monitoring & Logging**: Azure Application Insights monitors performance and logs errors for UAT.
+
+---
+
+#### Comparison Table
+
+| **Feature**                | **Local Development**                            | **Cloud Development (DEV)**                      | **User Acceptance Test (UAT)**                         |
+|----------------------------|--------------------------------------------------|--------------------------------------------------|-------------------------------------------------------|
+| **Purpose**                 | Local code testing & debugging                   | Integration testing in the cloud                  | Final validation before production                    |
+| **Frontend**                | Vue.js (Local Node.js Server)                    | Deployed to Azure App Service                     | Deployed to Azure App Service                         |
+| **Backend**                 | Flask (Local Server with SQLite)                 | Flask on Azure App Service                        | Flask on Azure App Service                            |
+| **Database**                | SQLite                                           | Azure PostgreSQL Flexible Server (DEV)            | Azure PostgreSQL Flexible Server (UAT)                |
+| **Deployment**              | Manual (local execution)                         | Automatic via GitHub Actions (any branch)         | Automatic via GitHub Actions (main pull request)       |
+| **Testing**                 | Local unit/functional tests (e.g., pytest)       | Cloud-based integration testing                   | User acceptance testing                               |
+| **Monitoring & Logging**    | N/A                                              | Azure Application Insights                        | Azure Application Insights                            |
+| **User Access**             | Developer only                                   | Developers and testers                            | Business analysts and stakeholders                    |
+
+This structured approach ensures a smooth transition from local development to integration testing and, ultimately, to user validation in UAT, reducing risks and potential issues before production deployment.
+
 
 ### Release strategy
 
