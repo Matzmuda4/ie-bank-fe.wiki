@@ -515,6 +515,7 @@ _**Home Page Mockup:**_
 <img width="661" alt="Screenshot 2024-10-15 at 21 46 20" src="https://github.com/user-attachments/assets/d933a872-9128-4f7b-8188-4666bb76f118">
 
 _**Accounts Page Mockup**_
+- Font Used: **Helvetica Neue**
 <img width="1215" alt="Screenshot 2024-10-15 at 22 22 07" src="https://github.com/user-attachments/assets/31e68e4f-4ccb-4a8d-99d5-2795956cba1c">
 
 
