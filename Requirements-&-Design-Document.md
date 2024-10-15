@@ -283,7 +283,7 @@ In our Project We will incur the following costs:
 | **Azure App Service Plan for Linux**        | Basic Service Plan, B1        | €13                                    | Use Azure Dev/Test pricing when in a dev or UAT Env |
 | **Azure Application Insights**              | first 5 GB of data/month are Completely free                        | €0(free)                                       | Assuming usage stays within the free tier.                                 |
 
-The following are ways in which we can reduce this cost fairly significant in our first term:
+The following are ways in which we can reduce this cost fairly significantly in our first term:
 
 - **Resource Sizing**:  
   - Ensure Azure App Services and PostgreSQL are appropriately sized (e.g., B1 service plan) to meet the project’s performance needs while controlling costs.
