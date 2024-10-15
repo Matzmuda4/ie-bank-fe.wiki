@@ -450,7 +450,8 @@ This represents a **48.8% reduction** in monthly costs per environment.
 
 ### Use Case and Sequential model
 
-[eraser-export-export-10-15-2024-10_52_53-PM.zip](https://github.com/user-attachments/files/17384982/eraser-export-export-10-15-2024-10_52_53-PM.zip)
+![diagram-export-10-15-2024-10_52_53-PM](https://github.com/user-attachments/assets/2deebf32-7c0e-4691-a630-41850dfbabd8)
+
 
 | **Use Case Name** | Create Banking Account | View Banking Account | Delete Banking Account | Edit Banking Account |
 | --- | ---- | ---- | ---- | ---- |
