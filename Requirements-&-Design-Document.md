@@ -512,7 +512,7 @@ Reference links:
 There should be a mockup for every different view in the application
 -->
 
-### FrontEnd
+### FrontEnd Description
 As previously mentioned, the frontend is built using **Vue.js** and relies heavily on **Vue Router** and **Axios** to handle navigation and API requests:
 
 1. **Vue Components**: Each view of the application, such as the homepage, account creation, and account management, is handled by individual Vue components. For example:
@@ -542,11 +542,51 @@ The Following is the UI curated from the program when it is deployed either loca
 <img width="1117" alt="Screenshot 2024-10-14 at 23 14 20" src="https://github.com/user-attachments/assets/2af662fc-c0d2-41ba-9d88-6aad7ada99ca">
 
 
-### Backend
-Simple Homepage to Access the Database
+### Backend Description
+As mentioned, The backend is built with **Flask** and follows a RESTful design. Key components include:
+
+1. **Routes (Endpoints)**:
+   - The `routes.py` file defines the primary endpoints (`/accounts`, `/accounts/<id>`) that handle CRUD operations on accounts.
+     - `POST /accounts`: Handles account creation by accepting user inputs (name, currency, country) and storing them in the database.
+     - `GET /accounts`: Retrieves a list of all accounts from the database.
+     - `GET /accounts/<id>`: Fetches details of a specific account based on its unique ID.
+
+2. **Data Models**:
+   - The `Account` model in `models.py` is defined using **SQLAlchemy**, which maps the account table in the PostgreSQL database. Each account has fields such as `name`, `account_number`, `balance`, `currency`, `country`, and `status`.
+     ```python
+     class Account(db.Model):
+         id = db.Column(db.Integer, primary_key=True)
+         name = db.Column(db.String(50))
+         currency = db.Column(db.String(5))
+         country = db.Column(db.String(50))
+     ```
+   - SQLAlchemy automatically handles interactions between the Python objects and the database, such as querying for accounts and saving new accounts.
+
+3. **Error Handling & Validation**:
+   - The API includes input validation to ensure that all required fields are present (e.g., name, currency, and country). Errors are handled using standard HTTP status codes, with 400 for bad requests or 404 for not found.
+
+4. **Testing (Unit & Functional)**:
+   - The backend uses **Pytest** for both unit and functional testing. Unit tests validate the business logic and database interactions, while functional tests ensure that the API routes behave as expected.
+     - For example, a test for the account creation route would look like this:
+       ```python
+       def test_create_account(testing_client):
+           response = testing_client.post('/accounts', json={'name': 'John Doe', 'currency': '€', 'country': 'Finland'})
+           assert response.status_code == 200
+       ```
+
+5. **CI/CD with GitHub Actions**:
+   - The backend is integrated with a **CI/CD pipeline** that automatically builds and tests the backend on every push. The tests must pass before the code is deployed to either the development or UAT environments.
+   - The pipeline runs automated tests (unit and functional) using **Pytest** and deploys the API to **Azure App Services** once the tests pass.
+
+6. **Environment Configuration & Security**:
+   - Environment variables, such as database credentials and API keys, are securely managed through Azure’s configuration settings. These environment variables are passed at runtime, ensuring sensitive data is not hardcoded into the codebase.
+
+Simple Homepage to Access the Database:
+
 <img width="365" alt="Screenshot 2024-10-14 at 23 15 06" src="https://github.com/user-attachments/assets/ebd2274e-438d-4629-ac72-0aa24a55031b">
 
-POSTGRESQL DATABASE
+POSTGRESQL DATABASE:
+
 <img width="424" alt="Screenshot 2024-10-14 at 23 15 38" src="https://github.com/user-attachments/assets/bf44e618-c88e-47bf-b57f-6211582eb25e">
 
 ## Github Set up
