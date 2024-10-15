@@ -375,8 +375,7 @@ There should be a mockup for every different view in the application
 <img width="365" alt="Screenshot 2024-10-14 at 23 15 06" src="https://github.com/user-attachments/assets/ebd2274e-438d-4629-ac72-0aa24a55031b">
 <img width="424" alt="Screenshot 2024-10-14 at 23 15 38" src="https://github.com/user-attachments/assets/bf44e618-c88e-47bf-b57f-6211582eb25e">
 
-##Github Setup
-
+## Github Set up
 ### Git Feature Workflow Strategy
 
 
