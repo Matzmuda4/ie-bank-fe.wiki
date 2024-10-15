@@ -474,6 +474,8 @@ Reference links:
 <!-- TODO: Add an entity relationship diagram that represents the data model of the system. -->
 
 ### Data flow diagram
+![diagram-export-10-15-2024-7_20_51-PM](https://github.com/user-attachments/assets/04f072f4-aea2-457a-adb2-c7f66b801c20)
+
 
 <!-- TODO: Add a data flow diagram that represents the data flow of the system. -->
 
