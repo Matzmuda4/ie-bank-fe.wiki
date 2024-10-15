@@ -511,6 +511,7 @@ Reference links:
 There should be a mockup for every different view in the application
 -->
 _**Home Page Mockup:**_
+
 <img width="661" alt="Screenshot 2024-10-15 at 21 46 20" src="https://github.com/user-attachments/assets/d933a872-9128-4f7b-8188-4666bb76f118">
 
 _**Accounts Page Mockup**_
