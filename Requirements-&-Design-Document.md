@@ -281,7 +281,7 @@ In our Project We will incur the following costs:
 |--------------------------------------------|---------------------------------------------------------|--------------------------------------------|----------------------------------------------------------------------------|
 | **Azure PostgreSQL Flexible Server**        | Burstable, Standard_B1ms | €30                                    | Can use Azure Reserved Instances |
 | **Azure App Service Plan for Linux**        | Basic Service Plan, B1        | €13                                    | Use Azure Dev/Test pricing when in a dev or UAT Env |
-| **Azure Application Insights**              | first 5 GB of data/month are Completely free                        | €0(free)                                       | Assuming usage stays within the free tier.                                 |
+| **Azure Application Insights**              | first 5 GB of data/month are Completely free for a certain period                       | €0(free)                                       | Assuming usage stays within "free" period.                                 |
 
 The following are ways in which we can reduce this cost fairly significantly in our first term:
 
