@@ -468,6 +468,7 @@ Reference links:
 -->
 
 ### Entity relationship diagram
+<img width="999" alt="Screenshot 2024-10-15 at 17 59 50" src="https://github.com/user-attachments/assets/fae5d067-d74d-4a43-8567-bac4c3fbdb1b">
 
 <!-- TODO: Add an entity relationship diagram that represents the data model of the system. -->
 
