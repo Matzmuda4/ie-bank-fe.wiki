@@ -497,6 +497,7 @@ Reference links:
 
 
 ### Infrastructure Architecture design
+![diagram-export-10-15-2024-11_31_41-PM](https://github.com/user-attachments/assets/bde0fa1e-049f-40c3-b3c1-517ba8186f88)
 
 <!-- TODO: Draw a diagram that depicts the infrastructure architecture design of the system for each environment. Below, provide a description of all the necessary components, include a description of the configuration that will be enabled for each infrastructure component.
 
