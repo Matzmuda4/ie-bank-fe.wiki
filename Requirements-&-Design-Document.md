@@ -555,10 +555,14 @@ As mentioned, The backend is built with **Flask** and follows a RESTful design. 
    - The `Account` model in `models.py` is defined using **SQLAlchemy**, which maps the account table in the PostgreSQL database. Each account has fields such as `name`, `account_number`, `balance`, `currency`, `country`, and `status`.
      ```python
      class Account(db.Model):
-         id = db.Column(db.Integer, primary_key=True)
-         name = db.Column(db.String(50))
-         currency = db.Column(db.String(5))
-         country = db.Column(db.String(50))
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(32), nullable=False)
+    account_number = db.Column(db.String(20), nullable=False, unique=True)
+    balance = db.Column(db.Float, nullable=False, default = 0.0)
+    currency = db.Column(db.String(1), nullable=False, default="€")
+    status = db.Column(db.String(10), nullable=False, default="Active")
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    country = db.Column(db.String(56), nullable=False)
      ```
    - SQLAlchemy automatically handles interactions between the Python objects and the database, such as querying for accounts and saving new accounts.
 
