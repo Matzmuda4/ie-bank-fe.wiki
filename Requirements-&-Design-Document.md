@@ -344,33 +344,6 @@ Reference links:
 
 ## Design
 
-#### Git Feature Workflow Strategy
-
-
-
-The GitHub workflow follows a **feature-branch development strategy** tailored for continuous integration and deployment across multiple environments. 
-
-In this strategy, the Development environment is configured to trigger deployments on any branch commit or through manual initiation. This ensures rapid iteration and continuous testing of feature branches.
-
-For the UAT (User Acceptance Testing) environment, deployment is triggered either by opening a pull request to the main branch or through manual initiation as well. This approach ensures that changes undergo proper review and testing before merging into production, promoting a stable and well-tested workflow.
-
-The GitHub flow supports the following key processes:
-
-* **Development** happens on feature branches, where commits can trigger deployments for early-stage testing.
-* **UAT** ensures that pull requests and merges to the main branch go through proper testing cycles.
-* **Manual triggers** are integrated into the workflow, allowing flexibility for deploying or testing at any stage without needing to commit or open a pull request.
-This strategy enforces continuous integration practices while maintaining the necessary checks to promote code stability and quality.
-
-### FrontEnd
-
-
-<img width="1117" alt="Screenshot 2024-10-14 at 23 14 20" src="https://github.com/user-attachments/assets/2af662fc-c0d2-41ba-9d88-6aad7ada99ca">
-
-
-### Backend
-<img width="365" alt="Screenshot 2024-10-14 at 23 15 06" src="https://github.com/user-attachments/assets/ebd2274e-438d-4629-ac72-0aa24a55031b">
-<img width="424" alt="Screenshot 2024-10-14 at 23 15 38" src="https://github.com/user-attachments/assets/bf44e618-c88e-47bf-b57f-6211582eb25e">
-
 
 
 ### Infrastructure Architecture design
@@ -392,6 +365,34 @@ Reference links:
 There should be a mockup for every different view in the application
 -->
 
+### FrontEnd
+
+
+<img width="1117" alt="Screenshot 2024-10-14 at 23 14 20" src="https://github.com/user-attachments/assets/2af662fc-c0d2-41ba-9d88-6aad7ada99ca">
+
+
+### Backend
+<img width="365" alt="Screenshot 2024-10-14 at 23 15 06" src="https://github.com/user-attachments/assets/ebd2274e-438d-4629-ac72-0aa24a55031b">
+<img width="424" alt="Screenshot 2024-10-14 at 23 15 38" src="https://github.com/user-attachments/assets/bf44e618-c88e-47bf-b57f-6211582eb25e">
+
+##Github Setup
+### Git Feature Workflow Strategy
+
+
+
+The GitHub workflow follows a **feature-branch development strategy** tailored for continuous integration and deployment across multiple environments. 
+
+In this strategy, the Development environment is configured to trigger deployments on any branch commit or through manual initiation. This ensures rapid iteration and continuous testing of feature branches.
+
+For the UAT (User Acceptance Testing) environment, deployment is triggered either by opening a pull request to the main branch or through manual initiation as well. This approach ensures that changes undergo proper review and testing before merging into production, promoting a stable and well-tested workflow.
+
+The GitHub flow supports the following key processes:
+
+* **Development** happens on feature branches, where commits can trigger deployments for early-stage testing.
+* **UAT** ensures that pull requests and merges to the main branch go through proper testing cycles.
+* **Manual triggers** are integrated into the workflow, allowing flexibility for deploying or testing at any stage without needing to commit or open a pull request.
+This strategy enforces continuous integration practices while maintaining the necessary checks to promote code stability and quality.
+
 ### Environments design
 
 <!-- TODO: Describe the environments the proposed system requires: local development environment, cloud  development environment and user acceptance test environment.
@@ -399,6 +400,7 @@ There should be a mockup for every different view in the application
 Describe the purpose of each environments and the components they are made of.
 -->
 
+## Release and Testing
 ### Release strategy
 
 <!-- TODO: Describe how you have designed your release strategy. Include a description of the elements you need in order to deploy your code and infrastructure to each of the environments you have defined.
